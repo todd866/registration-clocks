@@ -6,6 +6,16 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+### Can a smooth system produce a singularity in a time series?
+
+Two smooth readings can give a sharp corner in the largest score compatible with them. Under a specified linear motion, one later reading recovers the true, smooth score. With a single scalar channel, **two samples can fail at every spacing and three suffice**. A fourth tests the motion.
+
+![The extremal estimate has a corner. Delayed readings recover the smooth trajectory. In a separate ensemble, concentration increases the gap to the upper bound.](results/clock_shadow.svg)
+
+There is a limit to the inference. Two vectors in a plane reproduce the entire measured history of this example, even if the underlying state lives in an infinite-dimensional Hilbert space. The [timing experiment](docs/clock-shadow.md#4-a-timing-prediction-for-the-renewal-model) predicts a pooled waiting probability from selective measurements.
+
+[Derivation and controls](docs/clock-shadow.md) · [Lean](lean/ClockShadow.lean) · [Rust](examples/clock_shadow.rs) · [Numerical results](results/clock_shadow.txt)
+
 ### When does local competition produce a power law?
 
 Use the same neighbours for competition and recovery. For this model on regular graphs, the first waiting law converges to the power law on every fixed window **exactly when the number of neighbours per unit tends to infinity**. Even a vanishing fraction of the population can suffice. The wiring then determines how far recovery gets before the next report.
@@ -82,12 +92,13 @@ For the full numerical run, including the figure and checks, use `scripts/reprod
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All nine Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All ten Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 
 | Question | Run with `cargo run --release` followed by the flag below | Result |
 |---|---|---|
+| Can time resolve a sharp projection? | `--example clock_shadow` | [Concentration, crossing and noise](results/clock_shadow.txt) |
 | What if competition and recovery share their links? | `--example local_clock` | [Cycle, hypercube and ring](results/local_clock.txt) |
 | Can fixed-degree wiring change the clock? | `--example relay` | [Paired trees and delayed recovery](results/relay.txt) |
 | Does the previous wait matter? | `--example recovery` | [Autonomous recovery and a permutation test](results/recovery.txt) |

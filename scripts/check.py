@@ -21,10 +21,47 @@ for i,(r,s) in enumerate(zip(curves,reference)):
     close(float(r['lag']),i)
     close(float(r['literal_mass']),(i+1)**(-0.76))
     close(float(r['normalized_mass']),1.)
-for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast','recovery','relay','local_clock'):
+for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast','recovery','relay','local_clock','clock_shadow'):
     text=(p / (name+'.txt')).read_text()
     check(len(text.splitlines())>=5,name+' truncated')
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
+shadow=(p/"clock_shadow.txt").read_text().splitlines()
+check(len(shadow)==109,"incomplete shadow experiment")
+for j,line in enumerate(shadow[2:18]):
+    size,kind,*vals=line.split()
+    n=int(size)
+    check(n==[2,4,16,64,256,1024,4096,16384][j//2] and kind==("equal","half")[j%2],
+          "incorrect sign ensemble")
+    moment,gap,proxy,delay_error=map(float,vals)
+    close(moment,1/n if kind=="equal" else .25+.25/(n-1),1e-8)
+    if kind=="equal":
+        # E|sum of n fair signs|/n for even n, evaluated in log space.
+        q=math.exp(math.lgamma(n+1)-2*math.lgamma(n//2+1)-n*math.log(2))
+        close(gap,1-q,1e-8)
+    else:
+        close(gap,.5)
+    check(7**(-1.76)<=proxy<=7**(-.76) and 0<=delay_error<1e-10,"sign reconstruction")
+for i,line in enumerate(shadow[21:102]):
+    t,x,y,total,r,delayed,truth,proxy=map(float,line.split())
+    close(t,(i-40)/40)
+    close(x,t*t)
+    close(y,2*t)
+    close(total,2+t*t)
+    close(r,abs(t)*math.sqrt(4+t*t),1e-6)
+    close(delayed,total)
+    close(truth,7**(-.76-total),1e-8)
+    close(proxy,7**(-.76-math.hypot(x,y)),1e-8)
+for row in shadow[-4:]:
+    t,dual,dual_cap,single,single_cap=map(float,row.split())
+    close(dual,dual_cap)
+    close(single,single_cap)
+    close(dual,.001*(1+2/t))
+    close(single,.001*(1+4/t**2))
+shadow_plot=ET.parse(p/"clock_shadow.svg")
+lines=shadow_plot.findall(".//{http://www.w3.org/2000/svg}polyline")
+check([len(v.get("points").split()) for v in lines]==[81,81,8,8],"shadow plot size")
+check(lines[0].get("points").split()[40]=="287.50,243.00" and
+      lines[1].get("points").split()[40]=="287.50,375.00","crossing hidden or inverted")
 local=(p/"local_clock.txt").read_text().splitlines()
 check(len(local)==22,"incomplete local clock results")
 marks=ET.parse(p/"local_clock.svg").findall(".//{http://www.w3.org/2000/svg}circle")

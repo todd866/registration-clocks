@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="550" viewBox="0 0 1120 550" role="img">
+  <title>A corner in the estimate, a smooth history underneath</title>
+  <desc>The upper envelope has a cusp at time zero. A delayed reading recovers the smooth score. As the number of equal modes grows, readings concentrate near the cusp and the mean gap to the true score approaches one.</desc>
+  <rect width="1120" height="550" fill="white" />
+  <text x="32" y="44" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#132e40" text-anchor="start">A corner in the estimate, a smooth history underneath</text>
+  <text x="32" y="76" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#465e6e" text-anchor="start">Two experiments with the same measurement rule</text>
+  <line x1="32" y1="97" x2="1088" y2="97" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <line x1="546" y1="119" x2="546" y2="515" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="32" y="140" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#132e40" text-anchor="start">A    One trajectory through the corner</text>
+  <text x="32" y="167" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#465e6e" text-anchor="start">Score relative to the global maximum</text>
+  <text x="571" y="140" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#132e40" text-anchor="start">B    Independent modes with equal weights</text>
+  <text x="571" y="167" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#465e6e" text-anchor="start">Unit total activity at every population size</text>
+  <line x1="36" y1="202" x2="56" y2="202" stroke="#ad411e" stroke-width="3" stroke-dasharray="none" />
+  <text x="64" y="207" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#ad411e" text-anchor="start">Upper envelope</text>
+  <line x1="238" y1="202" x2="258" y2="202" stroke="#00766b" stroke-width="3" stroke-dasharray="none" />
+  <text x="266" y="207" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#00766b" text-anchor="start">Actual score</text>
+  <line x1="573" y1="202" x2="593" y2="202" stroke="#ad411e" stroke-width="3" stroke-dasharray="none" />
+  <text x="601" y="207" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#ad411e" text-anchor="start">Mean gap to actual score</text>
+  <line x1="834" y1="202" x2="854" y2="202" stroke="#00766b" stroke-width="3" stroke-dasharray="none" />
+  <text x="862" y="207" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#00766b" text-anchor="start">RMS distance to corner</text>
+  <circle cx="406" cy="202" r="5" fill="white" stroke="#00766b" stroke-width="2" />
+  <text x="419" y="207" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#00766b" text-anchor="start">From delay</text>
+  <line x1="72" y1="243" x2="503" y2="243" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="60" y="248" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">0</text>
+  <line x1="72" y1="309" x2="503" y2="309" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="60" y="314" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">-1</text>
+  <line x1="72" y1="375" x2="503" y2="375" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="60" y="380" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">-2</text>
+  <line x1="72" y1="441" x2="503" y2="441" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="60" y="446" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">-3</text>
+  <text x="72.0" y="470" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">-1</text>
+  <text x="179.75" y="470" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">-0.5</text>
+  <text x="287.5" y="470" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">0</text>
+  <text x="395.25" y="470" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">0.5</text>
+  <text x="503.0" y="470" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">1</text>
+  <polyline points="72.00,390.58 77.39,386.18 82.78,381.83 88.16,377.53 93.55,373.27 98.94,369.07 104.33,364.91 109.71,360.80 115.10,356.73 120.49,352.71 125.88,348.73 131.26,344.79 136.65,340.90 142.04,337.04 147.43,333.22 152.81,329.43 158.20,325.69 163.59,321.97 168.97,318.30 174.36,314.65 179.75,311.03 185.14,307.44 190.53,303.88 195.91,300.35 201.30,296.85 206.69,293.36 212.08,289.90 217.46,286.46 222.85,283.04 228.24,279.64 233.62,276.26 239.01,272.89 244.40,269.53 249.79,266.19 255.17,262.86 260.56,259.53 265.95,256.22 271.34,252.91 276.73,249.60 282.11,246.30 287.50,243.00 292.89,246.30 298.27,249.60 303.66,252.91 309.05,256.22 314.44,259.53 319.82,262.86 325.21,266.19 330.60,269.53 335.99,272.89 341.38,276.26 346.76,279.64 352.15,283.04 357.54,286.46 362.93,289.90 368.31,293.36 373.70,296.85 379.09,300.35 384.47,303.88 389.86,307.44 395.25,311.03 400.64,314.65 406.03,318.30 411.41,321.97 416.80,325.69 422.19,329.43 427.57,333.22 432.96,337.04 438.35,340.90 443.74,344.79 449.12,348.73 454.51,352.71 459.90,356.73 465.29,360.80 470.68,364.91 476.06,369.07 481.45,373.27 486.84,377.53 492.22,381.83 497.61,386.18 503.00,390.58" fill="none" stroke="#ad411e" stroke-width="2.5" stroke-dasharray="none" />
+  <polyline points="72.00,441.00 77.39,437.74 82.78,434.56 88.16,431.47 93.55,428.46 98.94,425.53 104.33,422.69 109.71,419.92 115.10,417.24 120.49,414.64 125.88,412.12 131.26,409.69 136.65,407.34 142.04,405.07 147.43,402.88 152.81,400.78 158.20,398.76 163.59,396.82 168.97,394.97 174.36,393.19 179.75,391.50 185.14,389.89 190.53,388.37 195.91,386.92 201.30,385.56 206.69,384.28 212.08,383.09 217.46,381.97 222.85,380.94 228.24,379.99 233.62,379.12 239.01,378.34 244.40,377.64 249.79,377.02 255.17,376.49 260.56,376.03 265.95,375.66 271.34,375.37 276.73,375.16 282.11,375.04 287.50,375.00 292.89,375.04 298.27,375.16 303.66,375.37 309.05,375.66 314.44,376.03 319.82,376.49 325.21,377.02 330.60,377.64 335.99,378.34 341.38,379.12 346.76,379.99 352.15,380.94 357.54,381.97 362.93,383.09 368.31,384.28 373.70,385.56 379.09,386.92 384.47,388.37 389.86,389.89 395.25,391.50 400.64,393.19 406.03,394.97 411.41,396.82 416.80,398.76 422.19,400.78 427.57,402.88 432.96,405.07 438.35,407.34 443.74,409.69 449.12,412.12 454.51,414.64 459.90,417.24 465.29,419.92 470.68,422.69 476.06,425.53 481.45,428.46 486.84,431.47 492.22,434.56 497.61,437.74 503.00,441.00" fill="none" stroke="#00766b" stroke-width="2.5" stroke-dasharray="none" />
+  <circle cx="72.0" cy="441.0" fill="white" stroke="#00766b" stroke-width="2" r="4.5" />
+  <circle cx="115.1" cy="417.24" fill="white" stroke="#00766b" stroke-width="2" r="4.5" />
+  <circle cx="158.2" cy="398.76" fill="white" stroke="#00766b" stroke-width="2" r="4.5" />
+  <circle cx="201.29999999999998" cy="385.56" fill="white" stroke="#00766b" stroke-width="2" r="4.5" />
+  <circle cx="244.4" cy="377.64" fill="white" stroke="#00766b" stroke-width="2" r="4.5" />
+  <circle cx="287.5" cy="375.0" fill="white" stroke="#00766b" stroke-width="2" r="4.5" />
+  <circle cx="330.59999999999997" cy="377.64" fill="white" stroke="#00766b" stroke-width="2" r="4.5" />
+  <circle cx="373.7" cy="385.56" fill="white" stroke="#00766b" stroke-width="2" r="4.5" />
+  <circle cx="416.8" cy="398.76" fill="white" stroke="#00766b" stroke-width="2" r="4.5" />
+  <circle cx="459.90000000000003" cy="417.24" fill="white" stroke="#00766b" stroke-width="2" r="4.5" />
+  <circle cx="503.0" cy="441.0" fill="white" stroke="#00766b" stroke-width="2" r="4.5" />
+  <text x="287" y="502" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#465e6e" text-anchor="middle">Time along the trajectory</text>
+  <text x="287" y="527" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">Open circles use a second reading 0.25 time units later.</text>
+  <line x1="619" y1="441.0" x2="1055" y2="441.0" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="608" y="446.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">0</text>
+  <line x1="619" y1="391.5" x2="1055" y2="391.5" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="608" y="396.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">0.25</text>
+  <line x1="619" y1="342.0" x2="1055" y2="342.0" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="608" y="347.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">0.5</text>
+  <line x1="619" y1="292.5" x2="1055" y2="292.5" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="608" y="297.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">0.75</text>
+  <line x1="619" y1="243.0" x2="1055" y2="243.0" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="608" y="248.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">1</text>
+  <circle cx="619.0" cy="342.0" r="4.5" fill="#ad411e" />
+  <text x="619.0" y="470" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#465e6e" text-anchor="middle">2</text>
+  <circle cx="652.5384615384615" cy="317.25" r="4.5" fill="#ad411e" />
+  <text x="652.5384615384615" y="470" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#465e6e" text-anchor="middle">4</text>
+  <circle cx="719.6153846153846" cy="281.88336276" r="4.5" fill="#ad411e" />
+  <text x="719.6153846153846" y="470" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#465e6e" text-anchor="middle">16</text>
+  <circle cx="786.6923076923076" cy="262.6706565" r="4.5" fill="#ad411e" />
+  <text x="786.6923076923076" y="470" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#465e6e" text-anchor="middle">64</text>
+  <circle cx="853.7692307692307" cy="252.86418378000002" r="4.5" fill="#ad411e" />
+  <text x="853.7692307692307" y="470" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#465e6e" text-anchor="middle">256</text>
+  <circle cx="920.8461538461538" cy="247.93570638" r="4.5" fill="#ad411e" />
+  <text x="920.8461538461538" y="470" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#465e6e" text-anchor="middle">1,024</text>
+  <circle cx="987.9230769230769" cy="245.46830562" r="4.5" fill="#ad411e" />
+  <text x="987.9230769230769" y="470" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#465e6e" text-anchor="middle">4,096</text>
+  <circle cx="1055.0" cy="244.23420923999998" r="4.5" fill="#ad411e" />
+  <text x="1055.0" y="470" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#465e6e" text-anchor="middle">16,384</text>
+  <polyline points="619.00,342.00 652.54,317.25 719.62,281.88 786.69,262.67 853.77,252.86 920.85,247.94 987.92,245.47 1055.00,244.23" fill="none" stroke="#ad411e" stroke-width="2.5" stroke-dasharray="none" />
+  <circle cx="619.0" cy="300.9928573250636" r="4.5" fill="#00766b" />
+  <circle cx="652.5384615384615" cy="342.0" r="4.5" fill="#00766b" />
+  <circle cx="719.6153846153846" cy="391.5" r="4.5" fill="#00766b" />
+  <circle cx="786.6923076923076" cy="416.25" r="4.5" fill="#00766b" />
+  <circle cx="853.7692307692307" cy="428.625" r="4.5" fill="#00766b" />
+  <circle cx="920.8461538461538" cy="434.8125079200051" r="4.5" fill="#00766b" />
+  <circle cx="987.9230769230769" cy="437.9062539600025" r="4.5" fill="#00766b" />
+  <circle cx="1055.0" cy="439.4530636212177" r="4.5" fill="#00766b" />
+  <polyline points="619.00,300.99 652.54,342.00 719.62,391.50 786.69,416.25 853.77,428.62 920.85,434.81 987.92,437.91 1055.00,439.45" fill="none" stroke="#00766b" stroke-width="2.5" stroke-dasharray="none" />
+  <text x="837" y="502" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#465e6e" text-anchor="middle">Number of modes (log scale)</text>
+  <text x="837" y="527" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">Each point sums the binomial probabilities of all sign counts.</text>
+</svg>

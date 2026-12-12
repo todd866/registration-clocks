@@ -7,6 +7,7 @@ This is an independent mathematical companion to [Poudel, Sailza & Grigolini (20
 | Article | Reproducible here | Boundary |
 |---|---|---|
 | §2 and §4.4, recording and rapid transitions | The synthetic example knows its latent events exactly. The optional Chi analysis reads elapsed beats. | No reconstructed scalp EEG, artefact rejection, empirical mode decomposition, subjective mode selection, Hilbert envelope or rapid-transition significance tests. |
+| §3, interpreting an inferred clock | [A corner in a measured history](clock-shadow.md) tests a projected maximum and a delayed estimate against a known smooth trajectory. | Specified dynamics and hypothetical rate calibration. The whole observed history admits a planar realisation. |
 | §3, first two reports | [One network for competition and recovery](local-clock.md) gives a degree criterion and a test with recovery disabled. | Simple undirected regular graphs, synthetic preparations, a size-dependent relative speed and a two-report horizon. |
 | §3, aging and renewal | [Matched recovery networks](relay.md) compare the first two reports and the one-count probability. | Local recovery links, well-mixed competition and a speed scale that varies with population. Synthetic preparations only. |
 | §3, successive intervals | [Local recovery](recovery.md) tests whether the duration of one interval affects the next. | The finite-block result concerns a fresh preparation. The separate permutation test requires exchangeability under the null. |

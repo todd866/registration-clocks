@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")/../lean"
 mkdir -p ../out/axioms
-for name in LocalClock Relay Recovery Competition Release Registration ParallelConstruction Pulse Passage; do
+for name in ClockShadow LocalClock Relay Recovery Competition Release Registration ParallelConstruction Pulse Passage; do
   log="../out/axioms/$name.txt"
   lake env lean -DwarningAsError=true "$name.lean" > "$log" || { cat "$log"; exit 1; }
   python3 - "$name.lean" "$log" <<'PY'

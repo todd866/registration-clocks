@@ -2,6 +2,8 @@
 
 Consider two assemblies held to the same rhythm. They register a beat together. Between registrations each may be changing in many ways. A release probe asks whether those changes have left different possibilities for the next beat. This is a way to connect a physical hypothesis about time to a test involving records.
 
+The [smooth trajectory and its corner](clock-shadow.md) give a second example. Adding a delayed reading recovers the total activity, while the dimension of the original space remains unidentified.
+
 ## One common value, countably many interacting components
 
 Take the existence of arbitrarily fine physical structure as a premise to explore. The example has countably many coordinates $x_i$, indexed from zero. Let $0<r<1$ and set
