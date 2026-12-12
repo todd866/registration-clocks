@@ -1,0 +1,39 @@
+Synthetic, mu=1.76. One-bin minimum wait. Fresh sign correlation = E[z^N].
+lag    mass(M=K)  mass(I-K)  redraw      flip    redraw@256  flip@256  Re(Y)
+  0    1.000000   1.000000   1.000000   1.000000   1.000000   1.000000  +1.000000
+  1    0.590496   1.000000   0.590496   0.180993   0.930802   0.861603  +0.868705
+  2    0.433898   1.000000   0.433898   0.203183   0.890017   0.836708  +0.704569
+  4    0.294295   1.000000   0.294295   0.130449   0.836139   0.787952  +0.409800
+  8    0.188268   1.000000   0.188268   0.084644   0.768865   0.728355  +0.090997
+ 16    0.116107   1.000000   0.116107   0.053375   0.688068   0.655503  +0.008220
+ 32    0.070134   1.000000   0.070134   0.032961   0.594250   0.569176  +0.024038
+ 64    0.041897   1.000000   0.041897   0.020060   0.489806   0.471383  +0.017537
+128    0.024886   1.000000   0.024886   0.012085   0.380658   0.367849  +0.011673
+256    0.014738   1.000000   0.014738   0.007230   0.276601   0.268242  +0.007421
+
+Fair redraw. Probability of no event in (age, age + 64].
+age        mu=1.76    mu=2.59
+   0      0.041897   0.001311
+  16      0.170984   0.010295
+  64      0.313867   0.023544
+ 256      0.489806   0.040016
+1024      0.640845   0.051664
+4096      0.749789   0.057685
+
+Redraw on latent events vs flip on visible changes. Max correlation error 1.67e-16 across 257 lags.
+
+Geometric weights. Independent unit-variance residuals conditional on a common coordinate.
+r      inputs    RMS simulated   RMS predicted   RMS infinite
+0.50      32       0.573887       0.577350        0.577350
+0.95     512       0.160713       0.160128        0.160128
+0.99    2048       0.070307       0.070888        0.070888
+
+Release score vs visible parity, 8 underlying writes, 200000 trials
+detection  expected  measured  visible-only update
+   0.50    0.000000  +0.001460      1.000000
+   0.75    0.003906  +0.004760      1.000000
+   0.90    0.167772  +0.167260      1.000000
+   0.99    0.850763  +0.852600      1.000000
+   1.00    1.000000  +1.000000      1.000000
+writes 8, max gap in log(1+wait) 0.00e0, local contrast on release +0.097500
+writes 9, max gap in log(1+wait) 0.00e0, local contrast on release -0.097500

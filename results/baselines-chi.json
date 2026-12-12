@@ -1,0 +1,153 @@
+{
+  "paper": "Poudel, Sailza and Grigolini, Front. Netw. Physiol. 2026",
+  "doi": "10.3389/fnetp.2026.1948000",
+  "label": "simulations and optional Chi reanalysis. C2 and C3 use reported estimates",
+  "c1_renewal_rate": {
+    "density": "psi(tau) = (mu-1) tau^(-mu) on [1, infinity), ordinary renewal",
+    "mu_1_55": {"slope": -0.445484, "theory_mu_minus_2": -0.450000, "r2": 0.997866, "bins": 12},
+    "mu_1_80": {"slope": -0.236848, "theory_mu_minus_2": -0.200000, "r2": 0.997887, "bins": 12},
+    "mu_2_50_finite_mean_control": {"slope": -0.015123, "theory_note": "rate approaches a constant, so the log-log slope is near 0 rather than mu-2", "r2": 0.806134, "bins": 12}
+  },
+  "c2_delta_mu": {
+    "naam_jap_delta": [0.83, 0.76, 0.86],
+    "naam_jap_mu": [1.83, 1.76, 1.86],
+    "chi_mu": [2.29, 2.59],
+    "chi_delta": [0.775194, 0.628931],
+    "branch": "delta = mu-1 for mu<2; delta = 1/(mu-1) for mu>2"
+  },
+  "c3_estimators_subject8_before": {
+    "mdea_delta": 0.83,
+    "mdea_mu": 1.83,
+    "welch_beta": 1.17,
+    "welch_r2": 0.98,
+    "welch_mu": 1.83,
+    "survival_mu": 1.84,
+    "survival_se": 0.01,
+    "mu_R": 1.17,
+    "dfa_H": [1.08, 1.12, 1.07],
+    "two_H_minus_1": [1.16, 1.24, 1.14],
+    "beta_from_mdea_mu": [1.17, 1.24, 1.14],
+    "dfa_mu": [1.84, 1.76, 1.86],
+    "before_beta_minus_twoHminus1": 0.01,
+    "identity": "under Rule 3, mu_R = 2-delta and beta = 3-mu are the same number"
+  },
+  "c4_manneville": {
+    "z": [2.0, 2.25, 2.5, 3.0],
+    "mu_theory": [2.0, 1.8, 1.666667, 1.5],
+    "mu_hill_tau40_mean": [2.066286, 1.779880, 1.670545, 1.535666],
+    "mu_hill_tau40_std": [0.033472, 0.018007, 0.036435, 0.013998],
+    "mu_hill_tau120_mean": [2.102164, 1.764265, 1.674341, 1.519766],
+    "cap_fraction": [0.000000, 0.000000, 0.000083, 0.001208],
+    "seeds": 4,
+    "trials_per_seed": 6000,
+    "z_from_mu": {"1.84": 2.190476, "1.76": 2.315789, "1.83": 2.204819},
+    "z_9_4": 2.25,
+    "mu_9_5": 1.8
+  },
+  "c5_clocks": {
+    "rotation_alpha": "(sqrt(5)-1)/2",
+    "target_length": 0.05,
+    "max_return_gap": 34,
+    "distinct_return_gaps": 3,
+    "visits": 7500,
+    "coin_walk_mu": 1.495041,
+    "phase_diffusion_mu": 1.501355,
+    "sparre_andersen_mu": 1.5
+  },
+  "c6_locks": {
+    "independent_manneville_z": 2.25,
+    "independent_mu": [1.880177, 1.825023],
+    "independent_gamma_1_1": 0.014410,
+    "independent_gamma_2_1": 0.040006,
+    "shared_drive_gamma_1_1": 0.999399,
+    "shared_drive_gamma_vs_drive": [0.999726, 0.999664],
+    "shared_drive_gamma_2_1": 0.006904,
+    "direct_coupling_gamma_1_1": 0.999698,
+    "direct_coupling_gamma_vs_drive": [0.002560, 0.002486],
+    "free_clocks_gamma_1_1": 0.007374,
+    "free_clocks_gamma_vs_drive": [0.998570, 0.006991]
+  },
+  "c7_adler": {
+    "K": 1.0,
+    "period_nu": 1.4,
+    "period_simulated": 6.412800,
+    "period_theory": 6.412749,
+    "period_relative_error": 0.000008,
+    "relaxation_nu": 0.6,
+    "relaxation_rate_simulated": 0.796178,
+    "relaxation_rate_theory": 0.800000,
+    "relaxation_relative_error": 0.004777,
+    "nu_below_edge": [0.30, 0.55, 0.75, 0.88, 0.94],
+    "lag1_autocorrelation": [0.982852, 0.985078, 0.988309, 0.991776, 0.994484],
+    "variance": [0.003767, 0.004323, 0.005509, 0.007820, 0.011654],
+    "edge_slip_mu_hill_from_1": 1.244362,
+    "edge_slip_mu_hill_above_median": 3.185185,
+    "edge_slip_count": 292,
+    "edge_sigma": 0.05,
+    "edge_note": "Euler-Maruyama phase diffusion through the Adler edge. The Hill index depends on the threshold, so this ensemble is not quoted as mu = 2.",
+    "bottleneck_reinjection_mu": 1.947260,
+    "bottleneck_note": "Uniform reinjection into dx/dt = x^2, passage time 1/x0 - 1, Hill above 20. This is the z = 2 tangency with reinjection, and mu = 2."
+  },
+  "physionet": {
+    "status": "ran",
+    "label": "our re-analysis",
+    "source": {
+      "title": "Heart Rate Oscillations during Meditation",
+      "version": "1.0.0",
+      "url": "https://physionet.org/content/meditation/1.0.0/",
+      "doi": "10.13026/C2B880",
+      "licence": "Open Data Commons Attribution License v1.0",
+      "citation": "Peng, Mietus, Liu, Khalsa, Douglas, Benson and Goldberger, Int. J. Cardiol. 70:101-107 (1999), doi:10.1016/S0167-5273(99)00066-2"
+    },
+    "series": {
+      "signal": "elapsed time (s) and instantaneous heart rate (beats/min); RR = 60/HR",
+      "chi": 16,
+      "yoga": 8,
+      "normal_sleep": 11,
+      "metronomic_breathing_protocol": 14,
+      "ironman_sleep": 9,
+      "other_records": 0,
+      "hea_files": 58,
+      "hea_signal_channels": 0,
+      "respiration_name_hits": 0,
+      "respiration_recorded": false,
+      "respiration_note": "No respiration waveform or respiratory-interval series is in the database. The metronomic records are heart rate during paced breathing at 0.25 Hz; the rate is a protocol, not a channel. gamma_n,m was not computed. No respiratory-sinus-arrhythmia proxy was taken from the RR series."
+    },
+    "event_definition": "Threshold-crossing proxy, our re-analysis. Stripe width s is not given for Figure 11, so events are crossings of the record-mean RR in either direction. Waits are elapsed annotated seconds and do not cross a gap above 2 s. Not the paper's unpublished stripe set.",
+    "estimators": {
+      "hill_tail_fraction": 0.20,
+      "hill": "mu = 1 + 1/H on the upper 0.20, H = mean ln(tau/u), u the next-lower order statistic",
+      "survival": "OLS of ln(j/n) on ln(tau) for the same upper fraction; mu = 1 - slope"
+    },
+    "floor_mu": 1.5,
+    "paper_c2_mu": [2.29, 2.59],
+    "subjects": {
+      "C1": {"pre": {"n_beats": 4049, "n_gaps_above_2s": 1, "duration_s": 3490.445000, "mean_rr_s": 0.858975, "n_events": 662, "n_waits": 660, "hill_mu": 2.388006, "hill_k": 132, "hill_u_s": 6.469000, "survival_mu": 2.619352, "survival_r2": 0.973752, "above_floor_1_5": true}, "med": {"n_beats": 4034, "n_gaps_above_2s": 0, "duration_s": 3325.758000, "mean_rr_s": 0.824676, "n_events": 459, "n_waits": 458, "hill_mu": 5.341900, "hill_k": 91, "hill_u_s": 10.898000, "survival_mu": 5.006809, "survival_r2": 0.907389, "above_floor_1_5": true}, "hill_rises": true, "survival_rises": true, "hill_delta": 2.953893, "survival_delta": 2.387457},
+      "C2": {"pre": {"n_beats": 4762, "n_gaps_above_2s": 1, "duration_s": 3498.375000, "mean_rr_s": 0.733503, "n_events": 346, "n_waits": 345, "hill_mu": 1.838489, "hill_k": 69, "hill_u_s": 6.844000, "survival_mu": 1.916766, "survival_r2": 0.972810, "above_floor_1_5": true}, "med": {"n_beats": 4332, "n_gaps_above_2s": 1, "duration_s": 3177.140000, "mean_rr_s": 0.732440, "n_events": 470, "n_waits": 468, "hill_mu": 3.653038, "hill_k": 93, "hill_u_s": 9.336000, "survival_mu": 3.164220, "survival_r2": 0.960964, "above_floor_1_5": true}, "hill_rises": true, "survival_rises": true, "hill_delta": 1.814549, "survival_delta": 1.247455},
+      "C3": {"pre": {"n_beats": 4748, "n_gaps_above_2s": 0, "duration_s": 3488.296000, "mean_rr_s": 0.734854, "n_events": 462, "n_waits": 461, "hill_mu": 1.977482, "hill_k": 92, "hill_u_s": 7.610000, "survival_mu": 2.141340, "survival_r2": 0.927095, "above_floor_1_5": true}, "med": {"n_beats": 3767, "n_gaps_above_2s": 0, "duration_s": 3052.680000, "mean_rr_s": 0.810571, "n_events": 618, "n_waits": 617, "hill_mu": 2.619238, "hill_k": 123, "hill_u_s": 6.898000, "survival_mu": 2.903112, "survival_r2": 0.980876, "above_floor_1_5": true}, "hill_rises": true, "survival_rises": true, "hill_delta": 0.641756, "survival_delta": 0.761772},
+      "C4": {"pre": {"n_beats": 4757, "n_gaps_above_2s": 0, "duration_s": 3489.664000, "mean_rr_s": 0.733682, "n_events": 300, "n_waits": 299, "hill_mu": 1.758545, "hill_k": 59, "hill_u_s": 7.883000, "survival_mu": 1.943974, "survival_r2": 0.949644, "above_floor_1_5": true}, "med": {"n_beats": 3699, "n_gaps_above_2s": 0, "duration_s": 2988.672000, "mean_rr_s": 0.808210, "n_events": 401, "n_waits": 400, "hill_mu": 4.455811, "hill_k": 80, "hill_u_s": 9.836000, "survival_mu": 3.288878, "survival_r2": 0.833668, "above_floor_1_5": true}, "hill_rises": true, "survival_rises": true, "hill_delta": 2.697266, "survival_delta": 1.344904},
+      "C5": {"pre": {"n_beats": 4485, "n_gaps_above_2s": 0, "duration_s": 3499.563000, "mean_rr_s": 0.780431, "n_events": 599, "n_waits": 598, "hill_mu": 2.149665, "hill_k": 119, "hill_u_s": 6.445000, "survival_mu": 2.303087, "survival_r2": 0.980237, "above_floor_1_5": true}, "med": {"n_beats": 3874, "n_gaps_above_2s": 0, "duration_s": 3443.218000, "mean_rr_s": 0.889046, "n_events": 618, "n_waits": 617, "hill_mu": 3.192534, "hill_k": 123, "hill_u_s": 7.391000, "survival_mu": 3.787530, "survival_r2": 0.948705, "above_floor_1_5": true}, "hill_rises": true, "survival_rises": true, "hill_delta": 1.042869, "survival_delta": 1.484443},
+      "C6": {"pre": {"n_beats": 4429, "n_gaps_above_2s": 0, "duration_s": 3501.797000, "mean_rr_s": 0.790489, "n_events": 630, "n_waits": 629, "hill_mu": 2.511623, "hill_k": 125, "hill_u_s": 6.938000, "survival_mu": 2.630897, "survival_r2": 0.994495, "above_floor_1_5": true}, "med": {"n_beats": 3984, "n_gaps_above_2s": 0, "duration_s": 3498.953000, "mean_rr_s": 0.878480, "n_events": 620, "n_waits": 619, "hill_mu": 2.978471, "hill_k": 123, "hill_u_s": 7.609000, "survival_mu": 3.010479, "survival_r2": 0.990222, "above_floor_1_5": true}, "hill_rises": true, "survival_rises": true, "hill_delta": 0.466848, "survival_delta": 0.379581},
+      "C7": {"pre": {"n_beats": 4859, "n_gaps_above_2s": 7, "duration_s": 3517.273000, "mean_rr_s": 0.716555, "n_events": 765, "n_waits": 760, "hill_mu": 2.317155, "hill_k": 152, "hill_u_s": 5.281000, "survival_mu": 2.399642, "survival_r2": 0.977522, "above_floor_1_5": true}, "med": {"n_beats": 6465, "n_gaps_above_2s": 2, "duration_s": 4827.703000, "mean_rr_s": 0.745325, "n_events": 1210, "n_waits": 1207, "hill_mu": 2.005595, "hill_k": 241, "hill_u_s": 3.703000, "survival_mu": 2.197433, "survival_r2": 0.954960, "above_floor_1_5": true}, "hill_rises": false, "survival_rises": false, "hill_delta": -0.311560, "survival_delta": -0.202208},
+      "C8": {"pre": {"n_beats": 5081, "n_gaps_above_2s": 0, "duration_s": 3515.609000, "mean_rr_s": 0.692051, "n_events": 432, "n_waits": 431, "hill_mu": 2.061880, "hill_k": 86, "hill_u_s": 8.836000, "survival_mu": 2.309376, "survival_r2": 0.983592, "above_floor_1_5": true}, "med": {"n_beats": 5090, "n_gaps_above_2s": 1, "duration_s": 3093.352000, "mean_rr_s": 0.606875, "n_events": 525, "n_waits": 523, "hill_mu": 3.144230, "hill_k": 104, "hill_u_s": 8.140000, "survival_mu": 2.724368, "survival_r2": 0.966738, "above_floor_1_5": true}, "hill_rises": true, "survival_rises": true, "hill_delta": 1.082349, "survival_delta": 0.414993}
+    },
+    "c2": {
+      "hill_pre": 1.838489,
+      "hill_med": 3.653038,
+      "survival_pre": 1.916766,
+      "survival_med": 3.164220,
+      "hill_rises": true,
+      "survival_rises": true,
+      "paper_pre": 2.29,
+      "paper_med": 2.59,
+      "values_match_paper": false,
+      "note": "Same direction as the printed rise 2.29 to 2.59. The values are not those numbers."
+    },
+    "n_subjects": 8,
+    "n_hill_rise": 7,
+    "n_survival_rise": 7,
+    "all_above_floor_1_5": true,
+    "gamma_nm": null,
+    "gamma_reason": "no respiration channel in the public records"
+  }
+}

@@ -1,0 +1,64 @@
+# Registration clocks
+
+**Can the visible clock forget a distinction that the system still carries?**
+
+Ian Todd · Independent research software · December 2026
+
+A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
+
+### Start with one renewal clock
+
+Take a binary observable with values ±1. At each renewal, either toss a fair coin for its next sign or reverse its current sign. Both systems see exactly the same renewal times. Under fair redrawing, correlation with the starting sign is the probability of no event. Under reversal, it is the probability of an even number of events minus the probability of an odd number. This gives two very different meanings to a long interval of apparent coherence.
+
+![Fresh and aged sign correlations for the same renewal law. At 64 bins the fair redraw values are 0.0419 and 0.4898.](results/clocks.svg)
+
+The curves are numerical solutions of a discrete renewal equation, with $\mu=1.76$ as an illustrative input. Neither curve is fitted to an EEG. Age 256 means the observation starts 256 bins after preparation, with any number of intervening events. At lag 64, merely moving the origin raises the fair-redraw correlation from **.0419 to .4898**.
+
+### A question about Eq. 44
+
+In [§4.9, p. 8](https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2026.1948000/pdf#page=8), does the event matrix mean $M=I-K$? The printed $K$ is an effective relaxation operator. Applied directly as the event matrix to a probability column, it maps $(1,0)$ to $(1/2,-1/2)$. Every term with one or more events then has zero total mass. The full mixture retains just the no-event probability.
+
+With the scalar kernel of Eq. 46 and the normalization of Eq. 43, $I-K$ gives fair redrawing. A deterministic sign flip also conserves mass and requires twice the relaxation strength with that kernel. [Derivation, prior conventions and the finite-age calculation](docs/renewal.md) · [Lean](lean/Registration.lean) · [Rust](src/main.rs).
+
+### Can a silent event leave a memory?
+
+[Allegrini, Aquino, Grigolini and colleagues (2005), Eq. 20](https://arxiv.org/pdf/cond-mat/0409600#page=5) give the missing clock conversion. Change the waiting law as well as the event rule, and a flip on visible changes agrees with fair redrawing on latent renewals. The default run recovers this equality with a maximum absolute correlation error of 1.7 × 10⁻¹⁶ over 257 lags on the reference machine. The matrix normalization question remains separate.
+
+Now let a second, initially prepared relation reverse on every underlying event. Alternatively let it reverse only on visible changes. Both give the same observed sign trace. A probe after the common rhythm ends can discriminate them. [The model and its detection limit](docs/whole.md#can-a-silent-event-leave-a-memory) describe the experiment.
+
+### Try it
+
+From a checkout with a recent stable Rust toolchain, run the following. The default experiment has no third-party crates or data downloads.
+
+```sh
+cargo run --offline --locked --release
+cargo test --offline --locked --release --all-targets
+```
+
+For the full numerical run, including the figure and checks, use `scripts/reproduce.sh` with Python 3.10+ and Rust. It writes to `out/` and preserves [the reference results](results/). One test requires the optional [public Chi data](docs/methods.md#optional-chi-check). For the Lean proofs with Elan, Git and Python installed, run
+
+```sh
+(cd lean && lake exe cache get)
+scripts/check-lean.sh
+```
+
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All four files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+
+### Follow the paper
+
+| Question | Run with `cargo run --release` followed by the flag below | Result |
+|---|---|---|
+| How do fresh and aged trajectories, mass and phase compare? | `-- --csv` | [257 lags](results/clocks.csv) |
+| What do the three walking rules measure on the same renewals? | `--example observables` | [Entropy, stripes, DFA and spectrum](results/observables.txt) |
+| Are the return times of a phase bottleneck identifiable? | `--example passage` | [Matched quantiles and a calibrated probe](results/passage.txt) |
+| How close are the brain and heart estimates in Figure 9? | `--example figure9` | [Recomputed agreement and all 9! pairings](results/figure9.txt) |
+| Which distinctions survive the lock? | `--example pulse` | [Release, measurement origin and order controls](results/pulse.txt) |
+| How do renewal aging, intermittency and common drive compare? | `--bin baselines` | [Reference run including optional Chi](results/baselines-chi.json) |
+
+### From the clock to the underlying system
+
+A [countably connected model](docs/whole.md) gives every component a nonzero influence on every other one. A weighted average concentrates around a common coordinate. Under a specific registration rule the remaining differences change sign on each event. Two preparations can have exactly the same entire sequence of waits, yet differ on a local probe after release. A reset control matches the pooled first-wait distribution too. The discriminating measurement is conditional on the earlier preparation and event count.
+
+The construction makes a hypothesis about the underlying system testable. The same signal can also come from a small controller. Neither the number of physical components nor consciousness is inferred from the exponent.
+
+**Scope.** The [methods and evidence map](docs/methods.md) distinguishes published numbers, digitised points, public Chi data, synthetic experiments and proofs. The original Naam Jap recordings are unavailable here. The code cannot reproduce the authors' particular EEG preprocessing, event selection or participant-level fits from the article alone. [Sources and attribution](SOURCES.md).

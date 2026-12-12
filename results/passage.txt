@@ -1,0 +1,9 @@
+quantiles_per_condition 4096
+mu   z_uniform   max_abs_diff_over_1_plus_wait   uniform_Adler_mean_error   ratio_Adler   ratio_flat   ratio_warped_flat   eligible_fraction
+1.83   2.204819   1.5458e-9   0.169998   2.000000   2.305084   2.000000   0.125
+1.76   2.315789   2.0194e-9   0.239999   2.000000   2.489385   2.000000   0.125
+1.86   2.162791   1.3878e-9   0.139997   2.000000   2.238901   2.000000   0.125
+Adler excess detuning 0.000   ratio 2.000000
+Adler excess detuning 0.001   ratio 1.972612
+Adler excess detuning 0.010   ratio 1.770520
+Adler excess detuning 0.100   ratio 1.087783

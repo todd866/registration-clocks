@@ -1,0 +1,34 @@
+"""Cross-check generated artifacts against equations and numerical tolerances."""
+import csv, json, math, os, xml.etree.ElementTree as ET
+from pathlib import Path
+
+def check(p, message):
+    if not p:
+        raise SystemExit(message)
+
+def close(x,y,eps=2e-10):
+    check(math.isclose(x,y,abs_tol=eps,rel_tol=eps),f"mismatch {x} vs {y}")
+
+p=Path("out")
+ET.parse(p / "clocks.svg")
+with (p / "clocks.csv").open() as fp, open("results/clocks.csv") as ref:
+    curves=list(csv.DictReader(fp))
+    reference=list(csv.DictReader(ref))
+check(len(curves)==len(reference)==257,"wrong number of lags")
+for i,(r,s) in enumerate(zip(curves,reference)):
+    for key,x in r.items():
+        close(float(x),float(s[key]))
+    close(float(r['lag']),i)
+    close(float(r['literal_mass']),(i+1)**(-0.76))
+    close(float(r['normalized_mass']),1.)
+for name in ('figure9','observables','pulse','passage','clocks'):
+    text=(p / (name+'.txt')).read_text()
+    check(len(text.splitlines())>=5,name+' truncated')
+    check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
+result=json.loads((p/'baselines.json').read_text())
+if os.environ.get("CHI_DATA"):
+    check(result["physionet"]["status"]=="ran","missing PhysioNet output")
+    orig=json.loads(Path("results/baselines-chi.json").read_text())
+    for key in ('hill_pre','hill_med','survival_pre','survival_med'):
+        close(result['physionet']['c2'][key],orig['physionet']['c2'][key],1e-5)
+print("Checked 257 lags, probability normalization, reference curves, figure and output files.")

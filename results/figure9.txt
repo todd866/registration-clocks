@@ -1,0 +1,13 @@
+stage   mean_abs_gap   perpendicular   lower_gap   upper_gap
+before   0.027778   0.019642   0.018889   0.037778
+during   0.003333   0.002357   0.001111   0.013333
+after   0.042222   0.029856   0.033333   0.052222
+mean contraction 0.031667, one-sided pairing tail 4108/362880 = 0.011321
+contrast   r   leave_one_out_min   leave_one_out_max   abs_r_tail   fraction
+before   0.815474   0.714366   0.865948   1752/362880   0.004828
+during   0.991319   0.988303   0.998543   8/362880   0.000022
+after   0.708545   0.438801   0.896987   10860/362880   0.029927
+drop   0.477344   0.167532   0.730992   71880/362880   0.198082
+rebound   0.095470   -0.150674   0.271764   270288/362880   0.744841
+flanks_minus_during   0.393334   0.149964   0.568558   115452/362880   0.318155
+after_minus_before   -0.153999   -0.344541   0.096867   251164/362880   0.692141

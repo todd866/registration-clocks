@@ -1,0 +1,16 @@
+Independent fresh trajectories, 40000 per row. Entropy slopes over 16 to 512 bins.
+mu     signed steps    velocity    event count
+1.76     0.3528         0.9982       0.6531
+1.83     0.3709         0.9857       0.6854
+1.86     0.3776         0.9784       0.6947
+2.29     0.4528         0.8292       0.7382
+2.59     0.4776         0.7207       0.7026
+3.50     0.4973         0.5438       0.5981
+Single 65536-bin realisations. Velocity with fair redraw. Fine bands add a weak carrier.
+mu     renewals    sign changes    fine crossings    DFA H    Welch beta
+1.76       722          352            5789        1.0611   1.3642
+1.83      1929          973            6360        1.0874   1.3290
+1.86      3238         1630            6963        1.1057   1.2583
+2.29     15673         7753           12566        0.9107   0.9039
+2.59     27979        13884           18191        0.7943   0.7046
+3.50     49036        24391           27801        0.5931   0.2393

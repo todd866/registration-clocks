@@ -1,0 +1,11 @@
+[package]
+name = "registration-clocks"
+version = "0.1.0"
+edition = "2021"
+publish = false
+default-run = "registration-clocks"
+description = "Renewal clocks, subordination and memory through entrainment"
+
+[[bin]]
+name = "baselines"
+path = "src/baselines.rs"
