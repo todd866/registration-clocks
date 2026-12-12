@@ -26,6 +26,12 @@ With the scalar kernel of Eq. 46 and the normalization of Eq. 43, $I-K$ gives fa
 
 Now let a second, initially prepared relation reverse on every underlying event. Alternatively let it reverse only on visible changes. Both give the same observed sign trace. A probe after the common rhythm ends can discriminate them. [The model and its detection limit](docs/whole.md#can-a-silent-event-leave-a-memory) describe the experiment.
 
+### A stronger test at a finite deadline
+
+One caution about the original fixed-time score is that a hidden relation which **never changes** can match its mean. The [first-change experiment](docs/deadline.md) probes the relation at the first visible change or a fixed deadline. Even trials with no visible change contribute. Under a specified two-state update rule, two deadlines identify a relative switch rate and a constant symmetric readout error. A third deadline tests the prediction. This needs an independent probe and cannot be evaluated from the reported scaling exponents alone. [Lean](lean/Release.lean) · [Rust](examples/deadline.rs) · [Simulations](results/deadline.txt).
+
+A [separate memory test](docs/deadline.md#how-much-memory-survives-a-common-rhythm) asks how many preparations a blinded observer can identify from the release response. With eight equally likely preparations, a one-bit memory alone can support at most 25% accuracy.
+
 ### Try it
 
 From a checkout with a recent stable Rust toolchain, run the following. The default experiment has no third-party crates or data downloads.
@@ -42,7 +48,7 @@ For the full numerical run, including the figure and checks, use `scripts/reprod
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All four files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All five Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 
@@ -52,6 +58,7 @@ The first Lean run fetches pinned dependencies. The reference run used Lean and 
 | What do the three walking rules measure on the same renewals? | `--example observables` | [Entropy, stripes, DFA and spectrum](results/observables.txt) |
 | Are the return times of a phase bottleneck identifiable? | `--example passage` | [Matched quantiles and a calibrated probe](results/passage.txt) |
 | How close are the brain and heart estimates in Figure 9? | `--example figure9` | [Recomputed agreement and all 9! pairings](results/figure9.txt) |
+| How much do missed events affect a release test? | `--example deadline` | [Detection and error calibration](results/deadline.txt) |
 | Which distinctions survive the lock? | `--example pulse` | [Release, measurement origin and order controls](results/pulse.txt) |
 | How do renewal aging, intermittency and common drive compare? | `--bin baselines` | [Reference run including optional Chi](results/baselines-chi.json) |
 

@@ -1,0 +1,14 @@
+Synthetic. 200000 independent preparations per row. p=0.5, r=0.6, error=0.
+mu   age width     A       B       C       D      hit-only B/X   all (B+C)/X
+1.76   0     1    0.20538 0.00000 0.12266 0.67196     0.00000       0.59727
+1.76   0     8    0.49828 0.12234 0.10391 0.27547     0.32545       0.60185
+1.76   0   128    0.69588 0.25221 0.01443 0.03748     0.56844       0.60095
+1.76 256    64    0.35296 0.11914 0.01965 0.50824     0.50953       0.59356
+2.59   0     8    0.66390 0.22232 0.04387 0.06992     0.50349       0.60283
+2.59 256    64    0.69697 0.26079 0.00150 0.04074     0.59790       0.60133
+
+Calibration. Fresh clock, mu=1.76. Actual k=0.6, error=0.08.
+deadlines 1 and 128: k=0.57984 error=0.08445
+held-out 8: Y predicted=0.26932 observed=0.26921
+changed switch rule at 8 (r=.1): predicted=0.35943 observed=0.12826
+varying hazard, exact propagation: k=0.60000000 error=0.08000000

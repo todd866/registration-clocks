@@ -21,7 +21,7 @@ for i,(r,s) in enumerate(zip(curves,reference)):
     close(float(r['lag']),i)
     close(float(r['literal_mass']),(i+1)**(-0.76))
     close(float(r['normalized_mass']),1.)
-for name in ('figure9','observables','pulse','passage','clocks'):
+for name in ('figure9','observables','pulse','passage','clocks','deadline'):
     text=(p / (name+'.txt')).read_text()
     check(len(text.splitlines())>=5,name+' truncated')
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')

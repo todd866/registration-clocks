@@ -87,6 +87,8 @@ For eight actual events and detection probability .90 the first expected score i
 
 The [Lean proof](../lean/Registration.lean) checks the recursion, the fair case and the mixture over counts. [Rust](../src/whole.rs) checks the attenuation against 200,000 trials per detection setting. The claim about a stored orientation is the proposed experimental extension to the earlier clock conversion.
 
+A frozen orientation also reproduces the first mean score under fair redrawing. The [deadline experiment](deadline.md) separates that alternative and gives a memory bound that accounts for information in the visible record.
+
 ## An experiment that could fail
 
 Prepare matched but distinguishable relative-phase histories. Randomize entrainment and release schedules. Compare the first post-release event at different numbers of actual registrations over comparable elapsed durations and at comparable counts over different durations. Record respiration, motion, final phase and recent cue timing. Separate assigned cues from observed registrations. Selecting only successful responses can bias the comparison.
