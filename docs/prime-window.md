@@ -48,6 +48,8 @@ along the tested returns. For nested recruitment, take $U_s=A(s+P)$, so the lowe
 
 ## 3. Can switching keep simultaneous participation small?
 
+**Update.** [The duration bound](window-density.md) goes further. It improves the tail constant below from 2 to log 4, bounds the time spent at low count and exhibits a matching asymptotic exponent.
+
 Let $D_*$ bound the number active at any instant in the window. For every $R\ge0$ the [concurrent theorem](../lean/PrimeWindow.lean) gives
 
 $$

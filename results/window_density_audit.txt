@@ -1,0 +1,40 @@
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PrimeWindow.lean 3a763f530956ccc2c9cb732328bfdc259ac542202b4b3bd5c8aa98b56db62bf9
+'PrimeWindow.phase_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.nonneg_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.integrable_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.period_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.mean_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.cover_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.affine_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.one_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.positive_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.subset_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.recruitment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.excess_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.concurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+WindowDensity.lean 4b8157cd9d60d2c43e75b172a137553000d7a64382d66dc0a9d8f90ba868beab
+'PrimeWindow.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.off_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.full_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.half_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.reflect_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.period_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.window_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.participation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.low_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.low_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SwitchWindow.lean 9005706e902450067a5110b0f1bfb257a5cd4b9c2e9ca45ac0c2acbc45489296
+'PrimeWindow.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.pairs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.aligned_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.exact_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.finite_low_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean export SHA256 073043d4c82ab751e91f997793e7bb0f44a8d3fb40aa8b9d9c59ec357b34e672
+32 targets. Nanoda Checked 44717 declarations with no errors
+Corrupted proof rejected by type mismatch.

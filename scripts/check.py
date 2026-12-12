@@ -26,6 +26,7 @@ for name in ('figure9','observables','pulse','passage','clocks','deadline','comp
     check(len(text.splitlines())>=5,name+' truncated')
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
 ET.parse(p / "prime_window.svg")
+ET.parse(p / "window_density.svg")
 with (p/"prime_window.csv").open() as f, open("results/prime_window.csv") as ref:
     windows = list(csv.DictReader(f))
     expected = list(csv.DictReader(ref))
@@ -41,6 +42,27 @@ for j,(row,ref) in enumerate(zip(windows,expected)):
     close(float(row["long_run_loss_per_gate"]),math.log(2),1e-7)
     check(0<=float(row["one_active_loss"])<=float(row["minus_log_mean"]), "switched gate comparison")
     check(0<=float(row["quadrature_change"])<0.001,"window quadrature instability")
+with (p / "window_density.csv").open() as inp:
+    density = list(csv.DictReader(inp))
+check(len(density) == 15, "missing density trials")
+for i, row in enumerate(density):
+    d = int(row["low_count"])
+    B = float(row["budget"])
+    check(d == 2**(i//5) and B == 32*2**(i%5), "wrong trial")
+    count = int(row["pool"])
+    H = float(row["effective_pool"])
+    f = float(row["low_fraction"])
+    upper = float(row["upper_fraction"])
+    check(0 < f <= upper <= 1 and H > count > 2*d, "bad fraction or pool")
+    close(math.log(upper), min(0, (d*(2*math.log(H/d)+math.log(4))-B)/(2*d+1)), 2e-8)
+    close(-math.log(f)/B, float(row["observed_exponent"]), 1e-9)
+    close(1/(2*d+1), float(row["limiting_exponent"]), 1e-9)
+    close(float(row["progress_ratio"]), 1, 2e-8)
+    check(0 < float(row["late_ratio_bound"]) < 1e-12, "excess late progress")
+    # Independent check using the leading small-angle term on short windows.
+    if B >= 256:
+        k = math.prod((math.log(q)/2)**2 for q in [2,3,5,7][:d])
+        close(math.log(f*0.36), (-B+math.log(0.36*(2*d+1)/k))/(2*d+1), 1e-9)
 prime_rows=(p/"prime_time.txt").read_text().splitlines()
 primes=[2,3,5,7,11,13,17,19]
 for n in range(1,9):

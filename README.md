@@ -6,6 +6,12 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+### Can the clock keep returning to low dimension?
+
+Yes, even infinitely often. But in this model, if recorded increments shrink exponentially and the available pool grows subexponentially, the **total underlying duration** with at most any fixed number of active oscillators is finite. A one-switch construction shows how fast the low-count intervals can shrink. It uses a prearranged schedule.
+
+[Proof and limitations](docs/window-density.md) · [Lean bounds](lean/WindowDensity.lean) · [Switch and summability](lean/SwitchWindow.lean) · [Rust](examples/window_density.rs) · [Chart](results/window_density.svg)
+
 ### How many oscillators does a shrinking clock need?
 
 Suppose one turn of a repeating pattern advances the recorded clock by an exponentially shrinking amount. Can a detector select different combinations of the same few oscillators to achieve that? Under a product of phase overlaps, **every fixed pool eventually fails**, however often the detector switches. A second estimate asks how many oscillators must be active together. This is a conditional test of the readout model.
@@ -114,12 +120,13 @@ For the full numerical run, including the figures and checks, use `scripts/repro
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All fourteen Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All sixteen Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 
 | Question | Run with `cargo run --release` followed by the flag below | Result |
 |---|---|---|
+| How long can the count stay low? | `--example window_density` | [One-switch experiment](docs/window-density.md) |
 | How many oscillators does a shrinking clock need? | `--example prime_window` | [Finite windows](docs/prime-window.md) |
 | Can one tick generate infinitely many orthogonal signals? | `--example prime_time` | [Prime returns and order](docs/prime-time.md) |
 | Can a later probe reveal the earlier delay? | `--example timing_echo` | [Delay and memory tests](docs/timing-echo.md) |

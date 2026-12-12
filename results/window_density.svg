@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="535" viewBox="0 0 1000 535" role="img">
+<title>Short intervals with few active oscillators</title>
+<desc>For one, two and four oscillators the observed ratios of negative log duration fraction to budget approach one third, one fifth, and one ninth.</desc>
+<rect width="1000" height="535" fill="#f8fafb"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="40" y="42" text-anchor="start" font-size="28" font-weight="700" fill="#182e44">How quickly does the low-dimensional interval shrink?</text>
+<text x="40" y="74" text-anchor="start" font-size="17" font-weight="400" fill="#476275">Dots show the simulated decay exponent  −ln(time fraction) / B.  Dashed lines show the predicted limits.</text>
+<text x="70" y="430" text-anchor="end" font-size="15" font-weight="400" fill="#476275">0</text>
+<path d="M83 425 H752" stroke="#dae1e8"/>
+<text x="70" y="345.0" text-anchor="end" font-size="15" font-weight="400" fill="#476275">0.1</text>
+<path d="M83 340.0 H752" stroke="#dae1e8"/>
+<text x="70" y="260.0" text-anchor="end" font-size="15" font-weight="400" fill="#476275">0.2</text>
+<path d="M83 255.0 H752" stroke="#dae1e8"/>
+<text x="70" y="175.0" text-anchor="end" font-size="15" font-weight="400" fill="#476275">0.3</text>
+<path d="M83 170.0 H752" stroke="#dae1e8"/>
+<text x="92" y="450" text-anchor="middle" font-size="16" font-weight="400" fill="#476275">32</text>
+<text x="254" y="450" text-anchor="middle" font-size="16" font-weight="400" fill="#476275">64</text>
+<text x="416" y="450" text-anchor="middle" font-size="16" font-weight="400" fill="#476275">128</text>
+<text x="578" y="450" text-anchor="middle" font-size="16" font-weight="400" fill="#476275">256</text>
+<text x="740" y="450" text-anchor="middle" font-size="16" font-weight="400" fill="#476275">512</text>
+<path d="M83 141.66666666666669 H752" stroke="#aa3c15" stroke-dasharray="5 5" opacity="0.8"/>
+<text x="776" y="143.66666666666669" text-anchor="start" font-size="18" font-weight="700" fill="#aa3c15">1 active</text>
+<text x="776" y="165.66666666666669" text-anchor="start" font-size="16" font-weight="400" fill="#476275">Limit  1/3</text>
+<polyline points="92,188.25 254,164.96 416,153.31 578,147.49 740,144.58" fill="none" stroke="#aa3c15" stroke-width="3"/>
+<circle cx="92" cy="188.25" r="5" fill="#aa3c15" stroke="white" stroke-width="1"/>
+<circle cx="254" cy="164.96" r="5" fill="#aa3c15" stroke="white" stroke-width="1"/>
+<circle cx="416" cy="153.31" r="5" fill="#aa3c15" stroke="white" stroke-width="1"/>
+<circle cx="578" cy="147.49" r="5" fill="#aa3c15" stroke="white" stroke-width="1"/>
+<circle cx="740" cy="144.58" r="5" fill="#aa3c15" stroke="white" stroke-width="1"/>
+<path d="M83 255.0 H752" stroke="#075d88" stroke-dasharray="5 5" opacity="0.8"/>
+<text x="776" y="257.0" text-anchor="start" font-size="18" font-weight="700" fill="#075d88">2 active</text>
+<text x="776" y="279.0" text-anchor="start" font-size="16" font-weight="400" fill="#476275">Limit  1/5</text>
+<polyline points="92,302.88 254,278.94 416,266.97 578,260.99 740,257.99" fill="none" stroke="#075d88" stroke-width="3"/>
+<circle cx="92" cy="302.88" r="5" fill="#075d88" stroke="white" stroke-width="1"/>
+<circle cx="254" cy="278.94" r="5" fill="#075d88" stroke="white" stroke-width="1"/>
+<circle cx="416" cy="266.97" r="5" fill="#075d88" stroke="white" stroke-width="1"/>
+<circle cx="578" cy="260.99" r="5" fill="#075d88" stroke="white" stroke-width="1"/>
+<circle cx="740" cy="257.99" r="5" fill="#075d88" stroke="white" stroke-width="1"/>
+<path d="M83 330.55555555555554 H752" stroke="#147259" stroke-dasharray="5 5" opacity="0.8"/>
+<text x="776" y="332.55555555555554" text-anchor="start" font-size="18" font-weight="700" fill="#147259">4 active</text>
+<text x="776" y="354.55555555555554" text-anchor="start" font-size="16" font-weight="400" fill="#476275">Limit  1/9</text>
+<polyline points="92,372.40 254,351.48 416,341.02 578,335.79 740,333.17" fill="none" stroke="#147259" stroke-width="3"/>
+<circle cx="92" cy="372.40" r="5" fill="#147259" stroke="white" stroke-width="1"/>
+<circle cx="254" cy="351.48" r="5" fill="#147259" stroke="white" stroke-width="1"/>
+<circle cx="416" cy="341.02" r="5" fill="#147259" stroke="white" stroke-width="1"/>
+<circle cx="578" cy="335.79" r="5" fill="#147259" stroke="white" stroke-width="1"/>
+<circle cx="740" cy="333.17" r="5" fill="#147259" stroke="white" stroke-width="1"/>
+<text x="412" y="480" text-anchor="middle" font-size="18" font-weight="600" fill="#182e44">Suppression B  =  −ln(mean clock rate)</text>
+<text x="40" y="515" text-anchor="start" font-size="16" font-weight="400" fill="#476275">Each run starts with the indicated count and switches once to a larger pool. All phase offsets are fixed in advance.</text>
+</g></svg>
