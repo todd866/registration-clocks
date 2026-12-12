@@ -7,6 +7,8 @@
 
 ## Theoretical context
 
+- Nathanaël Berestycki, [Recent Progress in Coalescent Theory](https://homepage.univie.ac.at/nathanael.berestycki/wp-content/uploads/2022/05/rp3.pdf), proof of Theorem 2.9. The pooled pairwise competition and report rates match the coalescence and mutation rates up to time rescaling through the first report.
+
 - [Allegrini et al. (2003)](https://doi.org/10.1103/PhysRevE.68.056123). Generalized master equation via aging continuous-time random walks. The [preprint](https://arxiv.org/pdf/cond-mat/0304506#page=3) gives the two-state conventions in Eqs. 7–9.
 - [Allegrini et al. (2005)](https://doi.org/10.1103/PhysRevE.71.066109). Correlation function and generalized master equation of arbitrary age. [Equation 20](https://arxiv.org/pdf/cond-mat/0409600#page=5) gives the geometric transform from latent renewals to visible sign changes. This prior result is central to the comparison.
 - [Allegrini, Barbi, Grigolini and Paradisi (2006)](https://doi.org/10.1103/PhysRevE.73.046136). Renewal and modulation can have equal marginal waiting laws and different dynamics.

@@ -35,6 +35,8 @@ Choose any finite set of local measurements. Outside it, add $w_k$ to coordinate
 
 For an explicit renewal clock, supply independent uniform innovations $u_n$ in $(0,1)$, then use $T_n=u_n^{-1/\alpha}-1$. The common coordinate generates Lomax waits. The event number orders the updates. The durations compare this clock with an external measuring clock. The supplied innovations and the quantile map specify the waiting law. The all-to-all update alone does not generate it. Likewise, a sequence of prescribed updates is an effective description at registration times, without a microscopic derivation of when an oscillator assembly reaches the next alignment.
 
+The [pairwise competition model](competition.md) derives an alternative clock from interacting units and gives a timing-only intervention.
+
 ### A candidate origin for the power
 
 In a separate construction take a uniform point in a $k$-ball with radius $Q$. Equivalently use the maximum of $k$ independent uniforms. Then $\Pr(Q\le q)=q^k$. Interpret $Q$ as the success probability per constraint, held fixed until a registration. Require $M$ independent alignments at each unit-rate Poisson opportunity and resample after success. The conditional rate is $R=Q^M$. With $\alpha=k/M$,

@@ -1,0 +1,52 @@
+Synthetic competition. 40000 fresh preparations per condition. a=0.76.
+  N    S(1)    S(4)   S(16)   S(64)    E[wait]  exact_mean  E[exp(-T)]   exact     reach_last
+  8   0.5796   0.2680   0.0683   0.0007      4.244       4.248     0.34373   0.34240     0.19186
+ 32   0.5875   0.2885   0.1050   0.0240      7.313       7.471     0.33564   0.33588     0.06634
+128   0.5879   0.2880   0.1106   0.0381     12.085      12.031     0.33757   0.33432     0.02308
+512   0.5936   0.2914   0.1126   0.0401     18.527      18.413     0.33280   0.33393     0.00804
+lim   0.5905   0.2943   0.1161   0.0419   infinite
+No pair interactions, all report. Exact exponential S(4) = 0.04783
+
+At a=1 the exact mean is harmonic. At a>1 the limiting mean is 1/(a-1).
+  N         a=.76      a=1.00     a=1.59
+   8       4.2482      2.7179      1.2756
+  32       7.4714      4.0585      1.5020
+ 128      12.0310      5.4331      1.6088
+ 512      18.4128      6.8165      1.6568
+2048      27.3217      8.2021      1.6781
+8192      39.7501      9.5882      1.6875
+
+At t=3, switch survivors to an A-only or unchanged reporter for u=4 more units.
+N   fraction  gate    survivors   RMS(x)    active_A/N    no_report   limit    MC_se
+ 32   0.25      all  13761/40000   0.05136    0.15013       0.58252    0.59050  0.00420
+ 32   0.25      A    13761/40000   0.05136    0.15013       0.68978    0.70928  0.00394
+ 32   0.75      all  13761/40000   0.05136    0.23791       0.58252    0.59050  0.00420
+ 32   0.75      A    13761/40000   0.05136    0.23791       0.60076    0.60836  0.00417
+128   0.25      all  13863/40000   0.02523    0.14480       0.59064    0.59050  0.00418
+128   0.25      A    13863/40000   0.02523    0.14480       0.70612    0.70928  0.00387
+128   0.75      all  13863/40000   0.02523    0.23252       0.59064    0.59050  0.00418
+128   0.75      A    13863/40000   0.02523    0.23252       0.60384    0.60836  0.00415
+512   0.25      all  13851/40000   0.01275    0.14338       0.58660    0.59050  0.00418
+512   0.25      A    13851/40000   0.01275    0.14338       0.71814    0.70928  0.00382
+512   0.75      all  13851/40000   0.01275    0.23114       0.58660    0.59050  0.00418
+512   0.75      A    13851/40000   0.01275    0.23114       0.60328    0.60836  0.00416
+Reversed competition, A loses mixed pairs. N=512, fraction=.25, A-only no_report=0.96997
+
+Six ranks, N=144. Separate cohorts of 24000 starts per pattern and threshold.
+After one quiet unit, test for three more quiet units. Bits printed high to low.
+pattern   cut_1    cut_3    cut_5   inferred
+    000  0.81222  0.61137  0.52116      000
+    001  0.71884  0.59891  0.52800      001
+    010  0.81611  0.56684  0.52901      010
+    011  0.72022  0.57642  0.53015      011
+    100  0.81801  0.60679  0.51663      100
+    101  0.72124  0.60480  0.51736      101
+    110  0.82091  0.57096  0.50422      110
+    111  0.71352  0.56932  0.50939      111
+Correct cohort patterns, selective=true: 8/8
+Correct cohort patterns, selective=false: 1/8
+
+Independent repeats. Full pattern correct out of 8 patterns x 10 runs.
+  500 starts per threshold and pattern. Per bit 78/80 56/80 57/80, full 39/80
+ 4000 starts per threshold and pattern. Per bit 80/80 76/80 63/80, full 61/80
+24000 starts per threshold and pattern. Per bit 80/80 80/80 76/80, full 76/80

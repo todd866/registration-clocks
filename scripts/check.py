@@ -21,10 +21,27 @@ for i,(r,s) in enumerate(zip(curves,reference)):
     close(float(r['lag']),i)
     close(float(r['literal_mass']),(i+1)**(-0.76))
     close(float(r['normalized_mass']),1.)
-for name in ('figure9','observables','pulse','passage','clocks','deadline'):
+for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast'):
     text=(p / (name+'.txt')).read_text()
     check(len(text.splitlines())>=5,name+' truncated')
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
+ET.parse(p/"competition.svg")
+with (p/"competition.csv").open() as fp:
+    competition=list(csv.DictReader(fp))
+check(len(competition)==324, "competition curve size")
+for j,n in enumerate([8,32,128,512]):
+    curve=competition[j*81:(j+1)*81]
+    last=1.
+    for i,row in enumerate(curve):
+        check(int(row["n"])==n, "competition population")
+        t=2**(i/10)-1
+        close(float(row["time"]),t)
+        close(float(row["limit"]),(1+t)**(-.76))
+        s=float(row["observed"])
+        check(0<=s<=last,"competition survival not monotone")
+        if i==0:
+            close(s,1.)
+        last=s
 result=json.loads((p/'baselines.json').read_text())
 if os.environ.get("CHI_DATA"):
     check(result["physionet"]["status"]=="ran","missing PhysioNet output")

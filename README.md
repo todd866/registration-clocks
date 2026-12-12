@@ -6,6 +6,16 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+### Where could the clock come from?
+
+[Pairwise competition](docs/competition.md) starts with many active units. Each encounter silences one member. Each active member can report. The measured time to the first report approaches a power law as the population grows. With pair strength $c$ and report strength $b$, the limiting density exponent is $1+b/c$. A finite population eventually departs from that law.
+
+![Report times and recovery of three hidden distinctions](results/competition.svg)
+
+Competition can favour one group while the whole pooled event record stays identical. Changing who can report during a quiet interval reveals which group was favoured. The test uses timing alone across repeated preparations. [Mathematical argument](docs/competition.md#4-a-probe-made-entirely-of-timing) · [Lean proof](lean/Competition.lean) · [Rust experiment](examples/competition.rs) · [Numerical results](results/competition.txt).
+
+The [dimension argument](docs/competition.md#a-dimension-bound-with-explicit-assumptions) uses independent changes to the preparation. If all of their effects must pass through one common differentiable state, the number of independent timing responses bounds its dimension from below. [Three-probe check](results/contrast.txt).
+
 ### Start with one renewal clock
 
 Take a binary observable with values ±1. At each renewal, either toss a fair coin for its next sign or reverse its current sign. Both systems see exactly the same renewal times. Under fair redrawing, correlation with the starting sign is the probability of no event. Under reversal, it is the probability of an even number of events minus the probability of an odd number. This gives two very different meanings to a long interval of apparent coherence.
@@ -48,12 +58,13 @@ For the full numerical run, including the figure and checks, use `scripts/reprod
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All five Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All six Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 
 | Question | Run with `cargo run --release` followed by the flag below | Result |
 |---|---|---|
+| Can pairwise competition generate the waiting law? | `--example competition` | [First report, selective probes and resolution](results/competition.txt) |
 | How do fresh and aged trajectories, mass and phase compare? | `-- --csv` | [257 lags](results/clocks.csv) |
 | What do the three walking rules measure on the same renewals? | `--example observables` | [Entropy, stripes, DFA and spectrum](results/observables.txt) |
 | Are the return times of a phase bottleneck identifiable? | `--example passage` | [Matched quantiles and a calibrated probe](results/passage.txt) |

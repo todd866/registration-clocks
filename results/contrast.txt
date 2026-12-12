@@ -1,0 +1,8 @@
+Synthetic cohort contrasts from the eight rounded probability rows.
+Rows are probes. Column j is the change for bit j, 1 minus 0,
+averaged across the four settings of the other bits.
+probe    bit 1       bit 2       bit 3       diagonal margin
+  1   -0.0983575  +0.0001125  +0.0015725     +0.0966725
+  3   -0.0016275  -0.0345825  -0.0004175     +0.0325375
+  5   +0.0034700  -0.0025950  -0.0151800     +0.0091150
+Descriptive finite differences only. No correction for sampling error.
