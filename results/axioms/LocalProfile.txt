@@ -1,0 +1,5 @@
+'LocalProfile.fixed_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalProfile.sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalProfile.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalProfile.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalProfile.local_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'ProfileClock.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileClock.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileClock.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

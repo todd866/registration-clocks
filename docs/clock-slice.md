@@ -4,6 +4,8 @@
 
 [Lean](../lean/ClockSlice.lean) · [Rust](../examples/clock_slice.rs) · [Data](../results/clock_slice.csv) · [Independent replay](../results/clock_slice_audit.txt)
 
+The [conservation follow-up](clock-balance.md) shows how a changing slice density can balance the flux discrepancy found here.
+
 ## What the fluid model assumes
 
 The [Alpöge–Buckmaster statement, lines 9–40](https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/lean/Challenge.lean#L9-L40) uses one real time variable shared by all spatial points. Space has three coordinates. The space of admissible velocity fields is infinite-dimensional. For instance, the transverse cosine shears below have arbitrarily many linearly independent Fourier harmonics. A projection from some richer system would have to explain why the fields on a common time slice obey both momentum balance and zero divergence.

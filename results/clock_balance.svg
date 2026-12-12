@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="515" role="img">
+<title>Balance residuals and the cost of recording collapse</title>
+<desc>The transformed equations converge at second order. Keeping speed bounded permits an increasing velocity gradient.</desc>
+<rect width="1060" height="515" fill="#f8fafb"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="36" y="40" text-anchor="start" font-size="28" font-weight="700" fill="#142c43">What changes when a fluid has local clocks?</text>
+<text x="36" y="71" text-anchor="start" font-size="16" font-weight="400" fill="#466172">Left   Numerical check on a smooth shear.                         Right   Analytic scaling model near collapse.</text>
+<text x="75" y="113" text-anchor="start" font-size="19" font-weight="700" fill="#142c43">Maximum balance error</text>
+<path d="M75 145 h345" stroke="#cdd9e3"/>
+<text x="65" y="150" text-anchor="end" font-size="15" font-weight="400" fill="#466172">1</text>
+<text x="75.0" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#466172">0</text>
+<path d="M75 202 h345" stroke="#cdd9e3"/>
+<text x="65" y="207" text-anchor="end" font-size="15" font-weight="400" fill="#466172">10⁻²</text>
+<text x="161.25" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#466172">1</text>
+<path d="M75 259 h345" stroke="#cdd9e3"/>
+<text x="65" y="264" text-anchor="end" font-size="15" font-weight="400" fill="#466172">10⁻⁴</text>
+<text x="247.5" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#466172">2</text>
+<path d="M75 316 h345" stroke="#cdd9e3"/>
+<text x="65" y="321" text-anchor="end" font-size="15" font-weight="400" fill="#466172">10⁻⁶</text>
+<text x="333.75" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#466172">3</text>
+<path d="M75 373 h345" stroke="#cdd9e3"/>
+<text x="65" y="378" text-anchor="end" font-size="15" font-weight="400" fill="#466172">10⁻⁸</text>
+<text x="420.0" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#466172">4</text>
+<text x="247" y="425" text-anchor="middle" font-size="16" font-weight="400" fill="#466172">Step halvings from 0.02</text>
+<text x="587" y="113" text-anchor="start" font-size="19" font-weight="700" fill="#142c43">Speed / radius, relative to start</text>
+<path d="M587 145 h345" stroke="#cdd9e3"/>
+<text x="577" y="150" text-anchor="end" font-size="15" font-weight="400" fill="#466172">256</text>
+<text x="587.0" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#466172">0</text>
+<path d="M587 202 h345" stroke="#cdd9e3"/>
+<text x="577" y="207" text-anchor="end" font-size="15" font-weight="400" fill="#466172">64</text>
+<text x="673.25" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#466172">2</text>
+<path d="M587 259 h345" stroke="#cdd9e3"/>
+<text x="577" y="264" text-anchor="end" font-size="15" font-weight="400" fill="#466172">16</text>
+<text x="759.5" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#466172">4</text>
+<path d="M587 316 h345" stroke="#cdd9e3"/>
+<text x="577" y="321" text-anchor="end" font-size="15" font-weight="400" fill="#466172">4</text>
+<text x="845.75" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#466172">6</text>
+<path d="M587 373 h345" stroke="#cdd9e3"/>
+<text x="577" y="378" text-anchor="end" font-size="15" font-weight="400" fill="#466172">1</text>
+<text x="932.0" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#466172">8</text>
+<text x="759" y="425" text-anchor="middle" font-size="16" font-weight="400" fill="#466172">Radius halvings from 1</text>
+<polyline points="75.00,172.88 161.25,172.88 247.50,172.88 333.75,172.88 420.00,172.88" fill="none" stroke="#00735a" stroke-width="3" stroke-dasharray="6 5"/>
+<polyline points="75.00,275.82 161.25,292.98 247.50,310.14 333.75,327.29 420.00,344.45" fill="none" stroke="#00735a" stroke-width="3" />
+<text x="429" y="349.45274102645124" text-anchor="start" font-size="15" font-weight="700" fill="#00735a">Mass</text>
+<polyline points="75.00,172.88 161.25,172.88 247.50,172.88 333.75,172.88 420.00,172.88" fill="none" stroke="#085e95" stroke-width="3" stroke-dasharray="6 5"/>
+<polyline points="75.00,250.36 161.25,267.52 247.50,284.68 333.75,301.84 420.00,319.00" fill="none" stroke="#085e95" stroke-width="3" />
+<text x="429" y="328.99574619200393" text-anchor="start" font-size="15" font-weight="700" fill="#085e95">Momentum</text>
+<polyline points="75.00,191.63 161.25,191.60 247.50,191.59 333.75,191.59 420.00,191.59" fill="none" stroke="#ac431d" stroke-width="3" stroke-dasharray="6 5"/>
+<polyline points="75.00,240.61 161.25,257.77 247.50,274.92 333.75,292.08 420.00,309.24" fill="none" stroke="#ac431d" stroke-width="3" />
+<text x="429" y="306.2416565822247" text-anchor="start" font-size="15" font-weight="700" fill="#ac431d">Energy</text>
+<text x="429" y="187" text-anchor="start" font-size="14" font-weight="400" fill="#466172">Uncorrected</text>
+<polyline points="587.00,373.00 932.00,145.00" fill="none" stroke="#ac431d" stroke-width="3" />
+<polyline points="587.00,373.00 932.00,373.00" fill="none" stroke="#00735a" stroke-width="3" />
+<text x="942" y="151" text-anchor="start" font-size="16" font-weight="700" fill="#ac431d">Rate ∝ r</text>
+<text x="942" y="378" text-anchor="start" font-size="16" font-weight="700" fill="#00735a">Rate ∝ r²</text>
+<text x="36" y="466" text-anchor="start" font-size="16" font-weight="400" fill="#142c43">Halving the step cuts each corrected error by about four. The dashed mass and momentum traces overlap.</text>
+<text x="36" y="491" text-anchor="start" font-size="16" font-weight="400" fill="#142c43">For source speed 1/r and constant slice density, a rate proportional to r keeps speed bounded as r shrinks.</text>
+</g></svg>

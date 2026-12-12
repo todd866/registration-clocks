@@ -27,6 +27,17 @@ for name in ('figure9','observables','pulse','passage','clocks','deadline','comp
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
 ET.parse(p / "prime_window.svg")
 ET.parse(p / "window_density.svg")
+ET.parse(p / "clock_balance.svg")
+with (p / "clock_balance.csv").open() as inp:
+    balances = list(csv.DictReader(inp))
+check(len(balances)==15, "missing conservation trials")
+for i, row in enumerate(balances):
+    check(row["law"]==("mass","momentum_x","energy")[i//5], "wrong balance law")
+    close(float(row["step"]),0.02/(2**(i%5)))
+    err = float(row["corrected"])
+    check(0 < err < 0.0005 and float(row["naive"]) > 0.02, "balance residual")
+    if i%5:
+        check(3.9 < float(balances[i-1]["corrected"])/err < 4.1, "convergence order")
 with (p / "clock_slice.csv").open() as inp:
     probes = list(csv.DictReader(inp))
 check(len(probes) == 129, "missing shear probes")

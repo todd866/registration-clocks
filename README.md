@@ -6,6 +6,12 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+### Can a clock keep a collapsing flow smooth?
+
+For an exact recurrent similarity profile, a common clock needs unlimited duration to keep velocity uniformly Lipschitz. Local clocks face a different constraint on whether they can agree at the endpoint. A conservation calculation separates density changes on tilted time slices from new physical effects.
+
+[Derivation and assumptions](docs/clock-balance.md) · [Shared clock](lean/ProfileClock.lean) · [Local clocks](lean/LocalProfile.lean) · [Chart](results/clock_balance.svg)
+
 ### Can a fluid hide a local clock?
 
 A spatially varying clock can leave one decaying shear exactly unchanged. A second mode under the same clock can reveal its spatial gradient. The test uses the incompressibility condition in the Alpöge–Buckmaster formulation and makes no claim about the physical origin of their profile.
@@ -132,12 +138,13 @@ For the full numerical run, including the figures and checks, use `scripts/repro
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All twenty-two Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All twenty-five Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 
 | Question | Run with `cargo run --release` followed by the flag below | Result |
 |---|---|---|
+| How do local clocks affect conservation? | `--example clock_balance` | [Mass, momentum and energy](docs/clock-balance.md) |
 | Can two flow modes distinguish a local clock? | `--example clock_slice` | [Two shear modes](docs/clock-slice.md) |
 | Can participation change autonomously? | `--example beat_clock` | [Beat clock](docs/beat-clock.md) |
 | How long can the count stay low? | `--example window_density` | [One-switch experiment](docs/window-density.md) |
