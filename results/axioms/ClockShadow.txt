@@ -17,6 +17,7 @@
 'ClockShadow.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClockShadow.equal_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClockShadow.mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockShadow.log_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClockShadow.survival_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClockShadow.delay_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClockShadow.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]

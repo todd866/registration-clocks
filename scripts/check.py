@@ -21,10 +21,49 @@ for i,(r,s) in enumerate(zip(curves,reference)):
     close(float(r['lag']),i)
     close(float(r['literal_mass']),(i+1)**(-0.76))
     close(float(r['normalized_mass']),1.)
-for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast','recovery','relay','local_clock','clock_shadow'):
+for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast','recovery','relay','local_clock','clock_shadow','timing_echo'):
     text=(p / (name+'.txt')).read_text()
     check(len(text.splitlines())>=5,name+' truncated')
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
+echo=(p/"timing_echo.txt").read_text().splitlines()
+for row,expected in zip(echo[2:6],[("echo",200000,12,12),("repeat",200000,3,3),
+                                  ("no_kick",200000,0,0),("small",1000,2,1)]):
+    name,d,n,r,raw,log=row.split()
+    check((name,int(n),int(raw),int(log))==expected and int(d)==12,"echo control")
+    check(2*(int(r)-1)**2<14*int(n)<=2*int(r)**2,"echo count radius")
+for row in echo[-4:]:
+    m,x=map(float,row.split())
+    close(1/m,x,1e-8)
+check((p/"timing_counts.txt").read_text().splitlines()[1].split()[1:]==echo[2].split()[1:],
+      "echo CSV replay")
+for name,m in [("timing_echo",12),("timing_repeat",3)]:
+    with (p/(name+".csv")).open() as fp:
+        rows=[tuple(map(int,r.values())) for r in csv.DictReader(fp)]
+    check([(i,j) for i,j,*_ in rows]==[(i,j) for i in range(12) for j in range(12)],
+          "delay grid indexing")
+    for i,j,a,b,n in rows:
+        g=int((i-j)%m==0)
+        check(n==200000 and 0<a<n and 0<b<n,"invalid echo counts")
+        close(a/n,1.25**(-3.76+2*g),.008)
+        close(b/n,1.25**(-3.76-2*g),.008)
+with (p/"timing_faces.csv").open() as fp:
+    faces=[tuple(map(int,r.values())) for r in csv.DictReader(fp)]
+check(len(faces)==len({row[:4] for row in faces})==294,"boundary grid")
+passed=0
+for x,y,z,j,a,b,n in faces:
+    check(max(abs(x),abs(y),abs(z))==2 and 0<=j<3 and n==40000 and
+          0<a<n and 0<b<n,"boundary grid counts")
+    v=(x,y,z)[j]
+    close(a/n,1.25**(-3.76+v/2),.014)
+    close(b/n,1.25**(-3.76-v/2),.014)
+    if abs(v)==2:
+        high,low=(a,b) if v>0 else (b,a)
+        check(low>548 and 3*(high-548)>4*(low+548),"face certificate")
+        passed+=1
+check(passed==150 and "radius=548 passed=150/150" in (p/"timing_faces.txt").read_text(),
+      "opposite faces")
+plot=ET.parse(p/"timing_echo.svg")
+check(len(plot.findall(".//{http://www.w3.org/2000/svg}polyline"))==6,"missing delay curves")
 shadow=(p/"clock_shadow.txt").read_text().splitlines()
 check(len(shadow)==109,"incomplete shadow experiment")
 for j,line in enumerate(shadow[2:18]):

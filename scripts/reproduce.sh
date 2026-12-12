@@ -6,9 +6,14 @@ mkdir -p out
 cargo test --locked --offline --release --all-targets
 cargo run --locked --offline --release > out/clocks.txt
 cargo run --locked --offline --release -- --csv > out/clocks.csv
-for x in observables pulse figure9 passage deadline competition recovery relay local_clock clock_shadow; do
+for x in observables pulse figure9 passage deadline competition recovery relay local_clock clock_shadow timing_echo; do
   cargo run --locked --offline --release --example "$x" > "out/$x.txt"
 done
+cargo run --locked --offline --release --example timing_echo -- --csv > out/timing_echo.csv
+cargo run --locked --offline --release --example timing_echo -- --csv repeat > out/timing_repeat.csv
+cargo run --locked --offline --release --example timing_echo -- --faces > out/timing_faces.csv
+cargo run --locked --offline --release --example timing_echo -- --face-counts out/timing_faces.csv > out/timing_faces.txt
+cargo run --locked --offline --release --example timing_echo -- --counts out/timing_echo.csv > out/timing_counts.txt
 if [ -n "${CHI_DATA:-}" ]; then
   python3 scripts/chi.py --directory "$CHI_DATA"
   cargo test --locked --offline --release --bin baselines -- --ignored
@@ -21,5 +26,6 @@ python3 scripts/recovery_plot.py out
 python3 scripts/relay_plot.py out
 python3 scripts/local_clock_plot.py out
 python3 scripts/clock_shadow_plot.py out
+python3 scripts/timing_echo_plot.py out
 python3 scripts/plot.py out
 python3 scripts/check.py

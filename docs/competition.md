@@ -168,7 +168,7 @@ For a numerical check, [average the effect of each bit](../results/contrast.txt)
 | First 3 | −0.16 | **−3.46** | −0.04 |
 | First 5 | +0.35 | −0.26 | **−1.52** |
 
-This finite-difference matrix is strictly diagonally dominant in the displayed synthetic run. These are noisy estimates. The fact that a sample matrix has full rank alone gives no confidence bound on the population rank.
+This finite-difference matrix is strictly diagonally dominant in the displayed synthetic run. These are noisy estimates. The fact that a sample matrix has full rank alone gives no confidence bound on the population rank. For a separate experiment with explicit simultaneous error control, see the [delay count test](timing-echo.md#4-what-the-delay-counts-establish).
 
 For data, vary each preparation coordinate slightly in both directions, randomise probe choice after preparation, and estimate the full response matrix on held-out repetitions. A lower confidence bound on its smallest singular value should exceed the error attributable to finite perturbation size, measurement, cue leakage and model mismatch before interpreting an apparent rank. This would test the dimension claim more directly than classifying a small set of fixed patterns.
 

@@ -6,6 +6,16 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+### Which delay does the clock remember?
+
+Give a system one pulse, reverse its evolution, then choose when to send the next pulse. Each trial records only whether a report arrived by the deadline. In the model every preparation has the same passive history, but the later challenge reveals which delays match.
+
+![Twelve distinct returns and a repeating three-mode control. At fixed period the peak sharpens as bandwidth grows. A fixed frequency bound limits the slope.](results/timing_echo.svg)
+
+The synthetic count test certifies at least **12 discrete states** under a common-memory assumption. A separate [test of continuous memory](docs/timing-echo.md#5-a-finite-test-against-a-continuous-controller) rules out a plane under a stated response bound. A single real number can still encode the first delay table if arbitrary nonlinear comparisons are allowed.
+
+[Argument and assumptions](docs/timing-echo.md) · [Lean](lean/TimingEcho.lean) · [Rust](examples/timing_echo.rs) · [Results](results/timing_echo.txt) · [Check your own counts](docs/timing-echo.md#6-reproduce-or-supply-counts)
+
 ### Can a smooth system produce a singularity in a time series?
 
 Two smooth readings can give a sharp corner in the largest score compatible with them. Under a specified linear motion, one later reading recovers the true, smooth score. With a single scalar channel, **two samples can fail at every spacing and three suffice**. A fourth tests the motion.
@@ -85,19 +95,20 @@ cargo run --offline --locked --release
 cargo test --offline --locked --release --all-targets
 ```
 
-For the full numerical run, including the figure and checks, use `scripts/reproduce.sh` with Python 3.10+ and Rust. It writes to `out/` and preserves [the reference results](results/). One test requires the optional [public Chi data](docs/methods.md#optional-chi-check). For the Lean proofs with Elan, Git and Python installed, run
+For the full numerical run, including the figures and checks, use `scripts/reproduce.sh` with Python 3.10+ and Rust. It writes to `out/` and preserves [the reference results](results/). One test requires the optional [public Chi data](docs/methods.md#optional-chi-check). For the Lean proofs with Elan, Git and Python installed, run
 
 ```sh
 (cd lean && lake exe cache get)
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All ten Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All eleven Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 
 | Question | Run with `cargo run --release` followed by the flag below | Result |
 |---|---|---|
+| Can a later probe reveal the earlier delay? | `--example timing_echo` | [Delay and memory tests](docs/timing-echo.md) |
 | Can time resolve a sharp projection? | `--example clock_shadow` | [Concentration, crossing and noise](results/clock_shadow.txt) |
 | What if competition and recovery share their links? | `--example local_clock` | [Cycle, hypercube and ring](results/local_clock.txt) |
 | Can fixed-degree wiring change the clock? | `--example relay` | [Paired trees and delayed recovery](results/relay.txt) |

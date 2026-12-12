@@ -1,0 +1,3 @@
+Boundary test. H=0.25, assumed contrast Lipschitz bound 2 in sup norm.
+n=40000 radius=548 passed=150/150
+At least 3 continuous coordinates at 95% confidence under the stated assumptions.

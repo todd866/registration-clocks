@@ -7,6 +7,9 @@
 
 ## Theoretical context
 
+- J. Bowles, M. T. Quintino and N. Brunner (2014), [Certifying the dimension of classical and quantum systems in a prepare-and-measure scenario with independent devices](https://doi.org/10.1103/PhysRevLett.112.140407), [preprint](https://arxiv.org/abs/1311.1525). Prior work on dimension witnesses with controlled preparations and measurements. The [timing experiment](docs/timing-echo.md) specifies its own classical factorisation assumptions.
+- [Stanford CS229 notes, sample complexity](https://cs229.stanford.edu/main_notes.pdf#page=127), for the Bernoulli Hoeffding inequality and union bound. Michael Taylor, [Borsuk’s Theorem, Corollary 1.4](https://mtaylor.web.unc.edu/wp-content/uploads/sites/16915/2021/11/borsuk.pdf#page=1), for the opposite-point theorem used in the boundary test.
+
 - M. D. Penrose and A. Sudbury, [Exact and approximate results for deposition and annihilation processes on graphs](https://arxiv.org/abs/math/0503519), and E. Abad, [On-lattice coalescence and annihilation of immobile reactants in loopless lattices and beyond](https://doi.org/10.1103/PhysRevE.70.031110). The loss process in [the local model](docs/local-clock.md) belongs to this family. The reporting and recovery rules are part of our construction.
 
 - Nathanaël Berestycki, [Recent Progress in Coalescent Theory](https://homepage.univie.ac.at/nathanael.berestycki/wp-content/uploads/2022/05/rp3.pdf), proof of Theorem 2.9. The pooled pairwise competition and report rates match the coalescence and mutation rates up to time rescaling through the first report.

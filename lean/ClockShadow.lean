@@ -224,6 +224,10 @@ theorem mean_error (ws : List ℝ) (b : ℝ) (hb : 0 < b) (hv : weightMass ws �
 envelope in log survival has the same sharp corner at any T > 0. -/
 def survival (C T s : ℝ) := Real.exp ((C-s)*Real.log (1+T))
 
+theorem log_survival (C T s : ℝ) :
+    Real.log (survival C T s) = (C-s)*Real.log (1+T) := by
+  rw [survival,Real.log_exp]
+
 theorem survival_order {C T r s : ℝ} (h : 0 < T) :
     survival C T r ≤ survival C T s ↔ s ≤ r := by
   unfold survival
@@ -398,6 +402,7 @@ theorem fourth_residual (u v : E) (h : ℝ) {ε d₀ d₁ d₂ d₃ : ℝ}
 #print axioms concentration
 #print axioms equal_weights
 #print axioms mean_error
+#print axioms log_survival
 #print axioms survival_order
 #print axioms delay_survival
 #print axioms crossing

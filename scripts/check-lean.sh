@@ -2,10 +2,16 @@
 # Run after 'lake exe cache get' in lean/. Fail on warnings and proof holes.
 set -eu
 cd "$(dirname "$0")/../lean"
-mkdir -p ../out/axioms
-for name in ClockShadow LocalClock Relay Recovery Competition Release Registration ParallelConstruction Pulse Passage; do
+mkdir -p ../out/axioms ../out/olean
+# TimingEcho imports the freshly checked ClockShadow module.
+export LEAN_PATH="$PWD/../out/olean${LEAN_PATH:+:$LEAN_PATH}"
+for name in ClockShadow TimingEcho LocalClock Relay Recovery Competition Release Registration ParallelConstruction Pulse Passage; do
   log="../out/axioms/$name.txt"
-  lake env lean -DwarningAsError=true "$name.lean" > "$log" || { cat "$log"; exit 1; }
+  set --
+  if [ "$name" = ClockShadow ]; then
+    set -- -o ../out/olean/ClockShadow.olean
+  fi
+  lake env lean -DwarningAsError=true "$@" "$name.lean" > "$log" || { cat "$log"; exit 1; }
   python3 - "$name.lean" "$log" <<'PY'
 import pathlib, re, sys
 source, report = (pathlib.Path(p).read_text() for p in sys.argv[1:])

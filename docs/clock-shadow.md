@@ -123,6 +123,8 @@ The question from [42](https://github.com/todd866/42) is which properties of the
 
 **A useful limit on the interpretation.** Lean also proves that for every pair in an arbitrary real inner product space, two vectors in an ordinary plane reproduce the entire history of $x,y,Q$ under this evolution. Their three inner products suffice. Even perfect observations at every time cannot establish the ambient dimension. A dimension claim needs additional independent responses, such as the [preparation and probe test](competition.md#a-dimension-bound-with-explicit-assumptions). This example demonstrates a projection-induced loss of differentiability. It does not settle any physical blow-up problem.
 
+The [delay experiment](timing-echo.md) tests what happens when a single controller must answer *different* challenges after preparation. The same passive history then coexists with arbitrarily many independent responses in the model.
+
 ## Verification
 
 - **Lean** checks smoothness, attainment, nondifferentiability in the plane and along the history, both reconstruction identities, the two-sample collision, deterministic error bounds, finite weighted sign averages, survival ordering, the selective timing identity, the fourth-sample test and planar reproduction of the whole history. The sign average is a recursion over independent choices. The component construction, interpretation and proposed measurements are explained above.
