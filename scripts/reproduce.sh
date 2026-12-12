@@ -6,7 +6,7 @@ mkdir -p out
 cargo test --locked --offline --release --all-targets
 cargo run --locked --offline --release > out/clocks.txt
 cargo run --locked --offline --release -- --csv > out/clocks.csv
-for x in observables pulse figure9 passage deadline competition recovery relay local_clock clock_shadow timing_echo; do
+for x in observables pulse figure9 passage deadline competition recovery relay local_clock clock_shadow timing_echo prime_time; do
   cargo run --locked --offline --release --example "$x" > "out/$x.txt"
 done
 cargo run --locked --offline --release --example timing_echo -- --csv > out/timing_echo.csv

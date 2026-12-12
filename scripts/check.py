@@ -21,10 +21,23 @@ for i,(r,s) in enumerate(zip(curves,reference)):
     close(float(r['lag']),i)
     close(float(r['literal_mass']),(i+1)**(-0.76))
     close(float(r['normalized_mass']),1.)
-for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast','recovery','relay','local_clock','clock_shadow','timing_echo'):
+for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast','recovery','relay','local_clock','clock_shadow','timing_echo','prime_time'):
     text=(p / (name+'.txt')).read_text()
     check(len(text.splitlines())>=5,name+' truncated')
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
+prime_rows=(p/"prime_time.txt").read_text().splitlines()
+primes=[2,3,5,7,11,13,17,19]
+for n in range(1,9):
+    count,period,mean,v,peak,low=map(float,prime_rows[n].split())
+    roots=[math.sqrt(q-1) for q in primes[:n]]
+    check(count==n and period==math.prod(primes[:n]),"prime cycle length")
+    close(mean,0)
+    close(v,1/n)
+    close(peak,sum(roots)/n)
+    close(low,1-sum(1/r for r in roots)/(2*n))
+for k,row in zip(range(4,21,4),prime_rows[-5:]):
+    bound,t,u=map(int,row.split())
+    check(k==bound and u>t and all(u%i==t%i for i in range(1,k+1)),"residue replica")
 echo=(p/"timing_echo.txt").read_text().splitlines()
 for row,expected in zip(echo[2:6],[("echo",200000,12,12),("repeat",200000,3,3),
                                   ("no_kick",200000,0,0),("small",1000,2,1)]):

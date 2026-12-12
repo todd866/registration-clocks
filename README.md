@@ -6,6 +6,12 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+### How much can one ordered clock carry?
+
+Tick 12 and tick 232,792,572 agree on every residue clock of period 1 through 20. Every finite set of such readings repeats arbitrarily late. The full prime-power return record recovers the tick exactly. A related family of prime signals has infinite linear dimension even though a single counter generates it. This gives a test for what concentration can establish about hidden dynamics.
+
+[Proof guide](docs/prime-time.md) · [Lean](lean/PrimeTime.lean) · [Rust](examples/prime_time.rs) · [Full cycles](results/prime_time.txt)
+
 ### Which delay does the clock remember?
 
 Give a system one pulse, reverse its evolution, then choose when to send the next pulse. Each trial records only whether a report arrived by the deadline. In the model every preparation has the same passive history, but the later challenge reveals which delays match.
@@ -102,12 +108,13 @@ For the full numerical run, including the figures and checks, use `scripts/repro
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All eleven Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All twelve Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 
 | Question | Run with `cargo run --release` followed by the flag below | Result |
 |---|---|---|
+| Can one tick generate infinitely many orthogonal signals? | `--example prime_time` | [Prime returns and order](docs/prime-time.md) |
 | Can a later probe reveal the earlier delay? | `--example timing_echo` | [Delay and memory tests](docs/timing-echo.md) |
 | Can time resolve a sharp projection? | `--example clock_shadow` | [Concentration, crossing and noise](results/clock_shadow.txt) |
 | What if competition and recovery share their links? | `--example local_clock` | [Cycle, hypercube and ring](results/local_clock.txt) |

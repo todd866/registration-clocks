@@ -5,7 +5,7 @@ cd "$(dirname "$0")/../lean"
 mkdir -p ../out/axioms ../out/olean
 # TimingEcho imports the freshly checked ClockShadow module.
 export LEAN_PATH="$PWD/../out/olean${LEAN_PATH:+:$LEAN_PATH}"
-for name in ClockShadow TimingEcho LocalClock Relay Recovery Competition Release Registration ParallelConstruction Pulse Passage; do
+for name in ClockShadow TimingEcho PrimeTime LocalClock Relay Recovery Competition Release Registration ParallelConstruction Pulse Passage; do
   log="../out/axioms/$name.txt"
   set --
   if [ "$name" = ClockShadow ]; then
