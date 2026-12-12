@@ -1,5 +1,7 @@
 # How many oscillators can reproduce a shrinking return time?
 
+This is a [conditional comparison between descriptions](relations.md). Spatial coordinates and the fluid time variable belong to the proposed record. No oscillator location or upstream timeline follows from them.
+
 **Main conclusion.** A recruitment rule that sees only the normalized vortex and can use only finitely many oscillator identities near each limiting shape cannot reproduce the proposed clock. This holds even with adaptive switching and arbitrary initial phases. The conclusion concerns a specific identification of two clocks. The Navier–Stokes equations do not make that identification.
 
 [Finite-window proof](../lean/PrimeWindow.lean) · [Compactness obstruction](../lean/ClockObstruction.lean) · [Rust experiment](../examples/prime_window.rs) · [Numerical table](../results/prime_window.csv)

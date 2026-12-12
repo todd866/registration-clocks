@@ -5,7 +5,7 @@ cd "$(dirname "$0")/../lean"
 mkdir -p ../out/axioms ../out/olean
 # Build the local imports before their dependants.
 export LEAN_PATH="$PWD/../out/olean${LEAN_PATH:+:$LEAN_PATH}"
-for name in ClockShadow TimingEcho PrimeTime PrimeWindow ClockObstruction WindowDensity SwitchWindow BeatClock BeatLimit BeatReturn BeatBudget BeatSensor ClockSlice ClockBalance ProfileClock LocalProfile LocalClock Relay Recovery Competition Release Registration ParallelConstruction Pulse Passage; do
+for name in ClockShadow TimingEcho PrimeTime PrimeWindow ClockObstruction WindowDensity SwitchWindow BeatClock RelationOnly BeatLimit BeatReturn BeatBudget BeatSensor ClockSlice ClockBalance ProfileClock LocalProfile LocalClock Relay Recovery Competition Release Registration ParallelConstruction Pulse Passage; do
   log="../out/axioms/$name.txt"
   set --
   if [ "$name" = ClockShadow ] || [ "$name" = PrimeWindow ] || [ "$name" = WindowDensity ] || [ "$name" = BeatClock ] || [ "$name" = BeatLimit ] || [ "$name" = BeatReturn ] || [ "$name" = ClockSlice ] || [ "$name" = ClockBalance ] || [ "$name" = ProfileClock ]; then

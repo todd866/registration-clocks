@@ -6,6 +6,8 @@ This construction replaces the [previous timed switch](window-density.md) with a
 
 ![Registered time for one pair, four pairs and the infinite bank alongside oscillator counts](../results/beat_clock.svg)
 
+The [assumption audit](relations.md) explains why autonomous recruitment still presupposes a shared parameter. The pair detector is local only in the sense that it reads two inputs. No spatial position is assigned to either oscillator.
+
 ## What the detector sees
 
 Write the unobserved motion parameter as $t$. The phase of oscillator $j$ is $x_j+\omega_j t$ modulo $2\pi$. Replacing $t$ by $-t$ reverses that displacement. A pair consists of indices $2i,2i+1$, starting at $i=0$. For its current phases $a,b$ put
@@ -52,7 +54,7 @@ In contrast, [BeatLimit](../lean/BeatLimit.lean) proves that if all frequencies 
 
 [BeatReturn](../lean/BeatReturn.lean) proves a common sequence of late returns. Every fixed finite set of phases approaches its original configuration along that sequence. Yet $R(0)=1$ and $R(t)\le\exp(3-t)$ tends to zero. Any scalar function of the phase coordinates continuous at the initial configuration in the product topology has **worst-case absolute error at least 1/2** along this orbit. The constant predictor 1/2 attains that bound. A continuous sensor using any fixed finite collection of current phases is covered.
 
-This identifies the singular feature of this model. The global product is continuous in motion along each bounded interval, but discontinuous as a function of the phase configuration at the initial state. Increasingly distant pairs can change the answer by almost the entire scale. A detector with memory, or one measuring a stronger notion of closeness, requires a separate argument.
+This identifies the singular feature of this model. The global product is continuous in motion along each bounded interval, but discontinuous as a function of the phase configuration at the initial state. Pairs outside any fixed finite selection can change the answer by almost the entire scale. A detector with memory, or one measuring a stronger notion of closeness, requires a separate argument.
 
 [BeatSensor](../lean/BeatSensor.lean) proves a general obstruction. **For any sequence of constant frequencies, a continuous nonnegative phase sensor that starts strictly positive must accumulate unbounded total reading.** Continuity gives a finite-coordinate neighbourhood where it stays above half its initial value. At sufficiently late returns the finitely many phases lie inside a smaller neighbourhood. Their fixed finite speeds give a common positive residence time on each visit. Choose disjoint visits and sum. This argument needs neither the band nor primes, assuming the sensor is continuous throughout and the motion consists of constant phase velocities.
 

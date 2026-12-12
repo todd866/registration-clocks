@@ -6,6 +6,10 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+### Which assumptions come before a clock?
+
+[What we assume about space and time](docs/relations.md) separates an unordered phase comparison from models that already supply a real parameter or a spatial field. The beat detector depends on an angular reference. A [second readout](lean/RelationOnly.lean) removes that dependence and requires no timeline. It produces a static score.
+
 ### Can a clock keep a collapsing flow smooth?
 
 For an exact recurrent similarity profile, a common clock needs unlimited duration to keep velocity uniformly Lipschitz. Local clocks face a different constraint on whether they can agree at the endpoint. A conservation calculation separates density changes on tilted time slices from new physical effects.
@@ -20,7 +24,7 @@ A spatially varying clock can leave one decaying shear exactly unchanged. A seco
 
 ### Can phase differences replace a timed switch?
 
-In a reversible oscillator model, every finite observation agrees exactly with a sufficiently large finite clock. Yet every fixed finite prime bank eventually crosses every threshold, while the infinite clock records at most **53/54** of a unit. This requires a global readout sensitive to arbitrarily distant pairs. [Every continuous nonnegative phase sensor that starts positive accumulates unlimited time](lean/BeatSensor.lean) for arbitrary constant frequencies.
+In a reversible oscillator model, every finite observation agrees exactly with a sufficiently large finite clock. Yet every fixed finite prime bank eventually crosses every threshold, while the infinite clock records at most **53/54** of a unit. This requires a global readout sensitive to pairs outside any fixed finite selection. [Every continuous nonnegative phase sensor that starts positive accumulates unlimited time](lean/BeatSensor.lean) for arbitrary constant frequencies.
 
 [Model and limits](docs/beat-clock.md) · [Lean bound](lean/BeatBudget.lean) · [Measurement obstruction](lean/BeatReturn.lean) · [Rust](examples/beat_clock.rs) · [Chart](results/beat_clock.svg)
 
@@ -138,7 +142,7 @@ For the full numerical run, including the figures and checks, use `scripts/repro
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All twenty-five Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All twenty-six Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 

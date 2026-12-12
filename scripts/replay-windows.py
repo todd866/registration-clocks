@@ -84,7 +84,7 @@ def replay(folder, modules):
         shutil.copyfile(LEAN/src.name, src)
         body = src.read_text()
         require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", body), "Proof shortcut")
-        namespace = "BeatClock." if module.startswith("Beat") else (module+"." if module in ("ClockSlice", "ClockBalance", "ProfileClock", "LocalProfile") else "PrimeWindow.")
+        namespace = "BeatClock." if module.startswith("Beat") else (module+"." if module in ("ClockSlice", "ClockBalance", "ProfileClock", "LocalProfile", "RelationOnly") else "PrimeWindow.")
         targets = [namespace+n for n in re.findall(r"^theorem (\w+)", body, re.M)]
         require(len(set(targets)) == len(targets) == count, "Missing theorem")
         log = subprocess.check_output(["lean", "-j1", "-s65536", "-DwarningAsError=true",
@@ -103,8 +103,9 @@ def replay(folder, modules):
     result = check(data, names, env)
     found = re.search(r"Checked [1-9][0-9]* declarations with no errors", result.stdout)
     require(not result.returncode and found, result.stdout[-1200:])
+    # Nanoda prints universe binders after polymorphic declaration names.
     for name in names:
-        require(re.search(r"^theorem "+re.escape(name)+r"\s", result.stdout, re.M), "Missing "+name)
+        require(re.search(r"^theorem "+re.escape(name)+r"(?:\.\{[\w, ]+\})?\s", result.stdout, re.M), "Missing "+name)
     print(f"{len(names)} targets. Nanoda", found.group(), flush=True)
     negative(data, names, env)
 
@@ -112,6 +113,7 @@ def replay(folder, modules):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--relations", action="store_true", help="replay the static phase comparison")
     group.add_argument("--balance", action="store_true", help="replay conservation and collapse bounds")
     group.add_argument("--slice", action="store_true", help="replay the local fluid clock tests")
     group.add_argument("--beat", action="store_true", help="replay the autonomous model")
@@ -121,4 +123,6 @@ if __name__ == "__main__":
         modules = {"ClockSlice": 12} if opts.slice else (beats if opts.beat else WINDOWS)
         if opts.balance:
             modules = {"ClockSlice": 12, "ClockBalance": 11, "ProfileClock": 3, "LocalProfile": 5}
+        if opts.relations:
+            modules = {"PrimeWindow": 16, "BeatClock": 17, "RelationOnly": 13}
         replay(Path(temp), modules)

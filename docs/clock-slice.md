@@ -1,5 +1,7 @@
 # Would local clocks leave the same fluid equations?
 
+This is a [conditional comparison between descriptions](relations.md). Spatial coordinates and the fluid time variable belong to the proposed record. No oscillator location or upstream timeline follows from them.
+
 **One shear can conceal a spatially varying clock completely. A second shear with a different decay rate exposes it, provided both experience the same clock.** This gives a way to distinguish a change in the measurement from a change in fluid dynamics.
 
 [Lean](../lean/ClockSlice.lean) · [Rust](../examples/clock_slice.rs) · [Data](../results/clock_slice.csv) · [Independent replay](../results/clock_slice_audit.txt)

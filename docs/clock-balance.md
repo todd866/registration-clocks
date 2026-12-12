@@ -1,5 +1,7 @@
 # Can a different clock make collapse smooth?
 
+This is a [conditional comparison between descriptions](relations.md). Spatial coordinates and the fluid time variable belong to the proposed record. No oscillator location or upstream timeline follows from them.
+
 **A shared clock can keep the speed bounded while spatial gradients grow without bound.** For the exact rotating similarity profile described below, keeping velocity uniformly Lipschitz in space forces the clock to assign unlimited duration to the collapse. Allowing a clock at each position changes the conclusion. With bounded positive slice density and speed falling at least as fast as the core radius, the shrinking core cannot approach one common finite clock reading continuously.
 
 [Conservation proof](../lean/ClockBalance.lean) · [Shared clock](../lean/ProfileClock.lean) · [Local clocks](../lean/LocalProfile.lean) · [Rust](../examples/clock_balance.rs) · [Data](../results/clock_balance.csv) · [Replay](../results/clock_balance_audit.txt)
