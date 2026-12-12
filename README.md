@@ -6,6 +6,16 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+### Same first wait, different clocks
+
+Give every unit the same number of neighbours in two networks and change only the wiring of recovery. On a balanced tree the signal can reach the population quickly enough for the next interval to start afresh. On a long spine with short side branches, reports can instead follow a Poisson clock in logarithmic time. The distinction depends on how quickly competition runs relative to each link.
+
+![Two recovery networks with matched degrees, an event-count test and a delayed reversal](results/relay.svg)
+
+[Derivation and assumptions](docs/relay.md) · [Lean](lean/Relay.lean) · [Rust](examples/relay.rs) · [Synthetic results](results/relay.txt)
+
+The [delayed recovery experiment](docs/relay.md#a-sharper-experiment-at-an-intermediate-speed) predicts a change of sign. The second interval is less likely to be long than under instant reset after an early first report, and more likely after a late one. Both effects can be tested with repeated preparations.
+
 ### Where could the clock come from?
 
 [Pairwise competition](docs/competition.md) starts with many active units. Each encounter silences one member. Each active member can report. The measured time to the first report approaches a power law as the population grows. With pair strength $c$ and report strength $b$, the limiting density exponent is $1+b/c$. A finite population eventually departs from that law.
@@ -64,12 +74,13 @@ For the full numerical run, including the figure and checks, use `scripts/reprod
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All seven Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All eight Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 
 | Question | Run with `cargo run --release` followed by the flag below | Result |
 |---|---|---|
+| Can fixed-degree wiring change the clock? | `--example relay` | [Paired trees and delayed recovery](results/relay.txt) |
 | Does the previous wait matter? | `--example recovery` | [Autonomous recovery and a permutation test](results/recovery.txt) |
 | Can pairwise competition generate the waiting law? | `--example competition` | [First report, selective probes and resolution](results/competition.txt) |
 | How do fresh and aged trajectories, mass and phase compare? | `-- --csv` | [257 lags](results/clocks.csv) |

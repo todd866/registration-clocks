@@ -21,10 +21,26 @@ for i,(r,s) in enumerate(zip(curves,reference)):
     close(float(r['lag']),i)
     close(float(r['literal_mass']),(i+1)**(-0.76))
     close(float(r['normalized_mass']),1.)
-for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast','recovery'):
+for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast','recovery','relay'):
     text=(p / (name+'.txt')).read_text()
     check(len(text.splitlines())>=5,name+' truncated')
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
+tree_plot=ET.parse(p/"relay.svg")
+relay=(p/"relay.txt").read_text().splitlines()
+dots=tree_plot.findall(".//{http://www.w3.org/2000/svg}circle")
+for i,row in enumerate(relay[3:8]):
+    n,m,p0,pb,pc,d,se=map(float,row.split())
+    check(n==2**(6+2*i)-1 and m>0 and 0<=pb<=1-p0 and 0<=pc<=1-p0,"relay probabilities")
+    close(pc-pb,d,2e-6)
+    check(se>=0 and abs(p0-7**(-.76))<.04,"relay paired sample")
+    for color,share in [("#ad411e",pc),("#00766b",pb)]:
+        check(any(v.get("fill")==color and abs(float(v.get("cx"))-(99+104*i))<.01
+                  and abs(float(v.get("cy"))-(576-1130*(share-.18)))<.01 for v in dots),
+              "wrong topology or series in relay plot")
+for line in relay[-6:]:
+    n,group,m,tree,reset,limit,diff,se=line.split()
+    close(float(tree)-float(reset),float(diff),2e-6)
+    check(float(se)>0 and int(m)>0 and int(n)>0 and group in ("early","late"),"delay experiment")
 ET.parse(p/"recovery.svg")
 recovery=(p/"recovery.txt").read_text().splitlines()
 for row in recovery[3:10]:

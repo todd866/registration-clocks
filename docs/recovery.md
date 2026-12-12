@@ -134,7 +134,7 @@ With $d=16$ and a start from one active unit, the Rust code solves the finite ba
 | 512 | 93.80% | 3.21% |
 | 2,048 | 93.79% | 0.82% |
 
-This rules out a single fixed-budget signal rapidly restoring a positive fraction from this depleted state as $N$ grows. It leaves room for distributed amplification, propagation between neighbours, and partial recovery. An all-to-all graph alone does not supply the physical resources to keep the measured clock running.
+This rules out a single fixed-budget signal rapidly restoring a positive fraction from this depleted state as $N$ grows. The [neighbour relay experiment](relay.md) tests distributed propagation with at most three outgoing links per unit. An all-to-all graph alone does not supply the physical resources to keep the measured clock running.
 
 ## Verification boundary
 
