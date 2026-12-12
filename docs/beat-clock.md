@@ -68,6 +68,8 @@ This tapered sensor still uses infinitely many pairs. Dropping everything from p
 
 At motion 24 the tapered clock registers **12.1227** while the original registers **0.4112**. Both have 746 active oscillators at that instant. The difference comes entirely from how they contribute. A count of participants alone cannot diagnose a finite clock budget.
 
+The [fluid follow-up](clock-slice.md) tests how spatially different readings would affect incompressibility.
+
 ## Numerical check and scope
 
 [Rust](../examples/beat_clock.rs) prepares 768 distinct prime pairs once. They suffice through motion 24. The [samples](../results/beat_clock.csv) use midpoint integration with step 1/256. At 24 the one-pair clock reads 14.8367, four pairs read 3.5137, and both 32 pairs and the infinite clock round to 0.411159. The 32-pair trace would obscure the infinite trace at chart resolution. The log rate is about −824. Floating-point exponentiation can underflow here. The integral bound comes from Lean independently of the numerical plateau.

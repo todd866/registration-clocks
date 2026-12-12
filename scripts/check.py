@@ -27,6 +27,18 @@ for name in ('figure9','observables','pulse','passage','clocks','deadline','comp
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
 ET.parse(p / "prime_window.svg")
 ET.parse(p / "window_density.svg")
+with (p / "clock_slice.csv").open() as inp:
+    probes = list(csv.DictReader(inp))
+check(len(probes) == 129, "missing shear probes")
+for i, row in enumerate(probes):
+    x, q, d1, d4, est, slope = map(float, row.values())
+    close(x, i/128)
+    denom = math.exp(-1) + 0.05*math.sin(math.tau*x)
+    close(q, math.exp(-1)/denom, 1e-8)
+    close(slope, -0.05*math.tau*math.cos(math.tau*x)/denom)
+    close(d1, 0., 1e-7)
+    close(d4, -3*q*slope, 1e-6)
+    close(est, slope, 1e-6)
 ET.parse(p / "beat_clock.svg")
 with (p / "beat_clock.csv").open() as inp:
     beats = list(csv.DictReader(inp))

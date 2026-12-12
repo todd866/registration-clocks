@@ -84,7 +84,7 @@ def replay(folder, modules):
         shutil.copyfile(LEAN/src.name, src)
         body = src.read_text()
         require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", body), "Proof shortcut")
-        namespace = "BeatClock." if module.startswith("Beat") else "PrimeWindow."
+        namespace = "BeatClock." if module.startswith("Beat") else ("ClockSlice." if module == "ClockSlice" else "PrimeWindow.")
         targets = [namespace+n for n in re.findall(r"^theorem (\w+)", body, re.M)]
         require(len(set(targets)) == len(targets) == count, "Missing theorem")
         log = subprocess.check_output(["lean", "-j1", "-s65536", "-DwarningAsError=true",
@@ -111,8 +111,11 @@ def replay(folder, modules):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--beat", action="store_true", help="replay the autonomous model")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--slice", action="store_true", help="replay the local fluid clock tests")
+    group.add_argument("--beat", action="store_true", help="replay the autonomous model")
     opts = parser.parse_args()
     beats = {"PrimeWindow": 16, "BeatClock": 17, "BeatLimit": 6, "BeatReturn": 2, "BeatBudget": 6, "BeatSensor": 2}
     with tempfile.TemporaryDirectory(prefix="window-replay-") as temp:
-        replay(Path(temp), beats if opts.beat else WINDOWS)
+        modules = {"ClockSlice": 12} if opts.slice else (beats if opts.beat else WINDOWS)
+        replay(Path(temp), modules)

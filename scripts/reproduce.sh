@@ -12,6 +12,7 @@ done
 cargo run --locked --offline --release --example prime_window > out/prime_window.csv
 cargo run --locked --offline --release --example window_density > out/window_density.csv
 cargo run --locked --offline --release --example beat_clock > out/beat_clock.csv
+cargo run --locked --offline --release --example clock_slice > out/clock_slice.csv
 cargo run --locked --offline --release --example timing_echo -- --csv > out/timing_echo.csv
 cargo run --locked --offline --release --example timing_echo -- --csv repeat > out/timing_repeat.csv
 cargo run --locked --offline --release --example timing_echo -- --faces > out/timing_faces.csv

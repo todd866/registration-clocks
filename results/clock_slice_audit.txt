@@ -1,0 +1,18 @@
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ClockSlice.lean e5fc86819528863ec5ee0b89aa7627439b7c99eaf34a23b60bf486fa634c32b4
+'ClockSlice.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSlice.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSlice.momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSlice.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSlice.scaled_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSlice.axis_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSlice.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSlice.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSlice.two_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSlice.crest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSlice.heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSlice.shear_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean export SHA256 13de8b7c80595f5d7b8e6d7f09d52b9794068df433c8748c4cfc6a946bda29db
+12 targets. Nanoda Checked 28917 declarations with no errors
+Corrupted proof rejected by type mismatch.
