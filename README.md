@@ -6,6 +6,12 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+### Can phase differences replace a timed switch?
+
+In a reversible oscillator model, every finite observation agrees exactly with a sufficiently large finite clock. Yet every fixed finite prime bank eventually crosses every threshold, while the infinite clock records at most **53/54** of a unit. This requires a global readout sensitive to arbitrarily distant pairs. [Every continuous nonnegative phase sensor that starts positive accumulates unlimited time](lean/BeatSensor.lean) for arbitrary constant frequencies.
+
+[Model and limits](docs/beat-clock.md) · [Lean bound](lean/BeatBudget.lean) · [Measurement obstruction](lean/BeatReturn.lean) · [Rust](examples/beat_clock.rs) · [Chart](results/beat_clock.svg)
+
 ### Can the clock keep returning to low dimension?
 
 Yes, even infinitely often. But in this model, if recorded increments shrink exponentially and the available pool grows subexponentially, the **total underlying duration** with at most any fixed number of active oscillators is finite. A one-switch construction shows how fast the low-count intervals can shrink. It uses a prearranged schedule.
@@ -120,12 +126,13 @@ For the full numerical run, including the figures and checks, use `scripts/repro
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All sixteen Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All twenty-one Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 
 | Question | Run with `cargo run --release` followed by the flag below | Result |
 |---|---|---|
+| Can participation change autonomously? | `--example beat_clock` | [Beat clock](docs/beat-clock.md) |
 | How long can the count stay low? | `--example window_density` | [One-switch experiment](docs/window-density.md) |
 | How many oscillators does a shrinking clock need? | `--example prime_window` | [Finite windows](docs/prime-window.md) |
 | Can one tick generate infinitely many orthogonal signals? | `--example prime_time` | [Prime returns and order](docs/prime-time.md) |

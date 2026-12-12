@@ -1,0 +1,60 @@
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PrimeWindow.lean 3a763f530956ccc2c9cb732328bfdc259ac542202b4b3bd5c8aa98b56db62bf9
+'PrimeWindow.phase_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.nonneg_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.integrable_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.period_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.mean_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.cover_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.affine_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.one_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.positive_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.subset_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.recruitment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.excess_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.concurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+BeatClock.lean 96d6b6baaa999acc62fc5d32b7d99b31e55b235a16afbb2646cc9b9953d60d23
+'BeatClock.flow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.gate_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.response_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.suppressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.gap_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.cos_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.moving_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.read_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.rate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.rate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+BeatLimit.lean 7375a88bbb42ab1b07d61628e5c221803c82eb7f0d1d0a30dd45854c124958c2
+'BeatClock.continuous_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.finite_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.linear_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+BeatReturn.lean 5052c4cc1bba04cc81c40874a56cb064840498fcaa606da95cce1aa007132127
+'BeatClock.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+BeatBudget.lean 0c682a024aefd6abeeaf54cb3e3dbe37c5435d6a0481c88cb54910879c765d1e
+'BeatClock.strong_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.subunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+BeatSensor.lean a02061e4138262160ed8c26c577a76790deb6634694143f98201ab65a687964d
+'BeatClock.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.sensor_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean export SHA256 876e60360b526ea5e39f295cd023e7599694734ddd150dd4a405cd80e1e4d00b
+49 targets. Nanoda Checked 45223 declarations with no errors
+Corrupted proof rejected by type mismatch.

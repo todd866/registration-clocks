@@ -1,0 +1,2 @@
+'BeatClock.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.precision' depends on axioms: [propext, Classical.choice, Quot.sound]

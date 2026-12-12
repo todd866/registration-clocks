@@ -27,6 +27,29 @@ for name in ('figure9','observables','pulse','passage','clocks','deadline','comp
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
 ET.parse(p / "prime_window.svg")
 ET.parse(p / "window_density.svg")
+ET.parse(p / "beat_clock.svg")
+with (p / "beat_clock.csv").open() as inp:
+    beats = list(csv.DictReader(inp))
+check(len(beats) == 385, "missing beat samples")
+last = [0.0]*4
+for i, row in enumerate(beats):
+    t = float(row["motion"])
+    close(t, i/16)
+    active, full = int(row["active"]), int(row["full"])
+    check(2*max(0, math.floor(12*t)-max(8,math.ceil(8*t))+1) <= full <= active <= 1536,
+          "beat count outside band")
+    check(math.isfinite(float(row["log_rate"])) and float(row["log_rate"]) <= min(0,3-t),
+          "invalid rate")
+    clocks = [float(row["clock_"+k]) for k in ("1","4","32","infinite")]
+    check(t >= clocks[0] >= clocks[1] >= clocks[2] >= clocks[3] >= 0, "cutoff order")
+    check(all(a <= b for a,b in zip(last, clocks)) and clocks[3] <= 53/54, "clock budget")
+    for n,c in zip((1,4,32),clocks):
+        if n >= 32*t:
+            close(c, clocks[3])
+    control = float(row["clock_tapered"])
+    check(max(clocks[0]/2,clocks[3])-1e-11 <= control <= clocks[0]+1e-11, "taper control")
+    last = clocks
+close(last[3], 0.4111586, 1e-6)
 with (p/"prime_window.csv").open() as f, open("results/prime_window.csv") as ref:
     windows = list(csv.DictReader(f))
     expected = list(csv.DictReader(ref))

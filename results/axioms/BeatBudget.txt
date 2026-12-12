@@ -1,0 +1,6 @@
+'BeatClock.strong_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.subunit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,4 +1,5 @@
 """Offline replay for the finite-window and switching theorems, after Mathlib setup."""
+import argparse
 import hashlib
 import itertools
 import json
@@ -11,7 +12,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean"
-MODULES = {"PrimeWindow": 16, "WindowDensity": 11, "SwitchWindow": 5}
+WINDOWS = {"PrimeWindow": 16, "WindowDensity": 11, "SwitchWindow": 5}
 AXIOMS = ["propext", "Classical.choice", "Quot.sound"]
 
 
@@ -61,7 +62,7 @@ def negative(data, names, env):
     print("Corrupted proof rejected by type mismatch.")
 
 
-def replay(folder):
+def replay(folder, modules):
     packages = LEAN / ".lake/packages"
     paths = []
     for dep in json.loads((LEAN / "lake-manifest.json").read_text())["packages"]:
@@ -78,12 +79,13 @@ def replay(folder):
     require("version 4.36.0," in version, version)
     print(version)
     names = []
-    for module, count in MODULES.items():
+    for module, count in modules.items():
         src = folder / (module+".lean")
         shutil.copyfile(LEAN/src.name, src)
         body = src.read_text()
         require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", body), "Proof shortcut")
-        targets = ["PrimeWindow."+n for n in re.findall(r"^theorem (\w+)", body, re.M)]
+        namespace = "BeatClock." if module.startswith("Beat") else "PrimeWindow."
+        targets = [namespace+n for n in re.findall(r"^theorem (\w+)", body, re.M)]
         require(len(set(targets)) == len(targets) == count, "Missing theorem")
         log = subprocess.check_output(["lean", "-j1", "-s65536", "-DwarningAsError=true",
             "-o", module+".olean", src.name], cwd=folder, env=env, text=True)
@@ -95,7 +97,7 @@ def replay(folder):
         names.extend(targets)
     data = folder / "clock.export"
     with data.open("xb") as f:
-        subprocess.run(["leanexport", *MODULES, "--", *names], stdout=f, env=env,
+        subprocess.run(["leanexport", *modules, "--", *names], stdout=f, env=env,
                        cwd=folder, check=True)
     print("Lean export SHA256", sha(data), flush=True)
     result = check(data, names, env)
@@ -108,5 +110,9 @@ def replay(folder):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--beat", action="store_true", help="replay the autonomous model")
+    opts = parser.parse_args()
+    beats = {"PrimeWindow": 16, "BeatClock": 17, "BeatLimit": 6, "BeatReturn": 2, "BeatBudget": 6, "BeatSensor": 2}
     with tempfile.TemporaryDirectory(prefix="window-replay-") as temp:
-        replay(Path(temp))
+        replay(Path(temp), beats if opts.beat else WINDOWS)

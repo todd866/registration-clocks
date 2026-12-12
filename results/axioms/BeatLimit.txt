@@ -1,0 +1,6 @@
+'BeatClock.continuous_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.finite_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.linear_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeatClock.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]

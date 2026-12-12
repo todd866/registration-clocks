@@ -11,6 +11,7 @@ for x in observables pulse figure9 passage deadline competition recovery relay l
 done
 cargo run --locked --offline --release --example prime_window > out/prime_window.csv
 cargo run --locked --offline --release --example window_density > out/window_density.csv
+cargo run --locked --offline --release --example beat_clock > out/beat_clock.csv
 cargo run --locked --offline --release --example timing_echo -- --csv > out/timing_echo.csv
 cargo run --locked --offline --release --example timing_echo -- --csv repeat > out/timing_repeat.csv
 cargo run --locked --offline --release --example timing_echo -- --faces > out/timing_faces.csv
@@ -31,5 +32,6 @@ python3 scripts/clock_shadow_plot.py out
 python3 scripts/timing_echo_plot.py out
 python3 scripts/prime_window_plot.py out
 python3 scripts/density_plot.py out
+python3 scripts/beat_plot.py out
 python3 scripts/plot.py out
 python3 scripts/check.py

@@ -6,6 +6,8 @@
 
 ![For one, two and four active oscillators the measured exponents approach 1/3, 1/5 and 1/9 respectively.](../results/window_density.svg)
 
+The [autonomous follow-up](beat-clock.md) replaces the switch schedule with relative phases.
+
 ## What the count means
 
 Use the [prime-window model](prime-window.md). Oscillator $i$ has phase $2w_i x + 2b_i-\pi$, with $w_i>0$ and fixed $b_i$. For primes take $2w_i=\log p_i$. At each instant of underlying motion $x$, the set $A(x)$ contributes to the pending record. Define
