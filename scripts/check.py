@@ -21,10 +21,23 @@ for i,(r,s) in enumerate(zip(curves,reference)):
     close(float(r['lag']),i)
     close(float(r['literal_mass']),(i+1)**(-0.76))
     close(float(r['normalized_mass']),1.)
-for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast'):
+for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast','recovery'):
     text=(p / (name+'.txt')).read_text()
     check(len(text.splitlines())>=5,name+' truncated')
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
+ET.parse(p/"recovery.svg")
+recovery=(p/"recovery.txt").read_text().splitlines()
+for row in recovery[3:10]:
+    s1,s4,s16,serial,shuffled,se=map(float,row.split()[1:])
+    check(1>=s1>=s4>=s16>=0 and abs(serial)<=1 and abs(shuffled)<=1 and se>=0,
+          "invalid recovery summary")
+budgets=[r for r in recovery if r.split() and r.split()[0].isdigit()]
+check(len(budgets)==8,"missing recovery controls")
+for row in budgets:
+    n,r,life,sample,exact,lower,upper=map(float,row.split())
+    close(upper,(r+16/n)/(16+r),1e-5)
+    check(lower<=exact<=upper and abs(sample-exact)<.02 and abs(life-1/16)<.005,
+          "single-emitter recovery mismatch")
 ET.parse(p/"competition.svg")
 with (p/"competition.csv").open() as fp:
     competition=list(csv.DictReader(fp))

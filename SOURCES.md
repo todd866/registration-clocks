@@ -11,7 +11,7 @@
 
 - [Allegrini et al. (2003)](https://doi.org/10.1103/PhysRevE.68.056123). Generalized master equation via aging continuous-time random walks. The [preprint](https://arxiv.org/pdf/cond-mat/0304506#page=3) gives the two-state conventions in Eqs. 7–9.
 - [Allegrini et al. (2005)](https://doi.org/10.1103/PhysRevE.71.066109). Correlation function and generalized master equation of arbitrary age. [Equation 20](https://arxiv.org/pdf/cond-mat/0409600#page=5) gives the geometric transform from latent renewals to visible sign changes. This prior result is central to the comparison.
-- [Allegrini, Barbi, Grigolini and Paradisi (2006)](https://doi.org/10.1103/PhysRevE.73.046136). Renewal and modulation can have equal marginal waiting laws and different dynamics.
+- [Allegrini, Barbi, Grigolini and Paradisi (2006)](https://doi.org/10.1103/PhysRevE.73.046136). Renewal and modulation can have equal marginal waiting laws and different dynamics. The [adjacent-gap contrast](docs/recovery.md) is a separate diagnostic.
 - [Zare and Grigolini (2012)](https://doi.org/10.1103/PhysRevE.86.051918). Cooperation in neural systems, bridging complexity and periodicity.
 - [Schulz, Barkai and Metzler (2014)](https://doi.org/10.1103/PhysRevX.4.011028). Aging renewal theory and application to random walks.
 - [Mahmoodi et al. (2023)](https://doi.org/10.1038/s41598-023-38622-8). Measurements of evolving scaling across physiological channels.

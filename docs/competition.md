@@ -18,7 +18,7 @@ $$
 \lambda_n=\frac{n(n-1)}{N},\qquad \rho_n=\frac{an}{N}.
 $$
 
-A competition takes $n$ to $n-1$. A report stops the observation. To produce a renewal train, reactivate the full population after each report and use fresh independent clocks. This last rule is an extra physical assumption. Partial replenishment or persistent environmental noise could produce dependence between intervals. The single-interval results need no replenishment rule.
+A competition takes $n$ to $n-1$. A report stops the observation. To produce a renewal train, reactivate the full population after each report and use fresh independent clocks. This last rule is an extra physical assumption. Partial replenishment or persistent environmental noise could produce dependence between intervals. The single-interval results need no replenishment rule. The [autonomous extension](recovery.md) replaces reactivation of the whole population with individual contacts and bounds the resulting dependence across intervals.
 
 There is prior mathematics here. Up to the first report, the **pooled count process** has the same rates after time rescaling as [Kingman's coalescent with mutations, Berestycki §2.3, proof of Theorem 2.9](https://homepage.univie.ac.at/nathanael.berestycki/wp-content/uploads/2022/05/rp3.pdf). Our question concerns the meaning of this process as a registration mechanism and what happens when the reporting rule changes. We make no priority claim for these rates or for the power law.
 

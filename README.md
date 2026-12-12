@@ -16,6 +16,12 @@ Competition can favour one group while the whole pooled event record stays ident
 
 The [dimension argument](docs/competition.md#a-dimension-bound-with-explicit-assumptions) uses independent changes to the preparation. If all of their effects must pass through one common differentiable state, the number of independent timing responses bounds its dimension from below. [Three-probe check](results/contrast.txt).
 
+### Can the next wait arise without a global reset?
+
+[Local recovery](docs/recovery.md) lets a report produce a short-lived signal. Single contacts reactivate quiet units while competition continues. Fast recovery approaches independent waits over a fixed number of intervals. For every finite speed the first gap still affects the immediate rate of a second report.
+
+In a synthetic example, 29.32% of waits were long with local recovery and 29.21% with instant reset. Only the local mechanism produced a clear excess of long waits following long waits in this comparison. [Run the order test on a contiguous series](docs/recovery.md#try-one-recording-locally) · [Lean bounds](lean/Recovery.lean) · [Rust](examples/recovery.rs) · [Results](results/recovery.txt).
+
 ### Start with one renewal clock
 
 Take a binary observable with values ±1. At each renewal, either toss a fair coin for its next sign or reverse its current sign. Both systems see exactly the same renewal times. Under fair redrawing, correlation with the starting sign is the probability of no event. Under reversal, it is the probability of an even number of events minus the probability of an odd number. This gives two very different meanings to a long interval of apparent coherence.
@@ -58,12 +64,13 @@ For the full numerical run, including the figure and checks, use `scripts/reprod
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All six Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All seven Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 
 | Question | Run with `cargo run --release` followed by the flag below | Result |
 |---|---|---|
+| Does the previous wait matter? | `--example recovery` | [Autonomous recovery and a permutation test](results/recovery.txt) |
 | Can pairwise competition generate the waiting law? | `--example competition` | [First report, selective probes and resolution](results/competition.txt) |
 | How do fresh and aged trajectories, mass and phase compare? | `-- --csv` | [257 lags](results/clocks.csv) |
 | What do the three walking rules measure on the same renewals? | `--example observables` | [Entropy, stripes, DFA and spectrum](results/observables.txt) |
