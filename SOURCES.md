@@ -7,6 +7,8 @@
 
 ## Theoretical context
 
+- M. D. Penrose and A. Sudbury, [Exact and approximate results for deposition and annihilation processes on graphs](https://arxiv.org/abs/math/0503519), and E. Abad, [On-lattice coalescence and annihilation of immobile reactants in loopless lattices and beyond](https://doi.org/10.1103/PhysRevE.70.031110). The loss process in [the local model](docs/local-clock.md) belongs to this family. The reporting and recovery rules are part of our construction.
+
 - Nathanaël Berestycki, [Recent Progress in Coalescent Theory](https://homepage.univie.ac.at/nathanael.berestycki/wp-content/uploads/2022/05/rp3.pdf), proof of Theorem 2.9. The pooled pairwise competition and report rates match the coalescence and mutation rates up to time rescaling through the first report.
 
 - [Allegrini et al. (2003)](https://doi.org/10.1103/PhysRevE.68.056123). Generalized master equation via aging continuous-time random walks. The [preprint](https://arxiv.org/pdf/cond-mat/0304506#page=3) gives the two-state conventions in Eqs. 7–9.

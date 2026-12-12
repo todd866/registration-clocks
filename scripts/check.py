@@ -21,10 +21,30 @@ for i,(r,s) in enumerate(zip(curves,reference)):
     close(float(r['lag']),i)
     close(float(r['literal_mass']),(i+1)**(-0.76))
     close(float(r['normalized_mass']),1.)
-for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast','recovery','relay'):
+for name in ('figure9','observables','pulse','passage','clocks','deadline','competition','contrast','recovery','relay','local_clock'):
     text=(p / (name+'.txt')).read_text()
     check(len(text.splitlines())>=5,name+' truncated')
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
+local=(p/"local_clock.txt").read_text().splitlines()
+check(len(local)==22,"incomplete local clock results")
+marks=ET.parse(p/"local_clock.svg").findall(".//{http://www.w3.org/2000/svg}circle")
+for i,row in enumerate(local[2:14]):
+    n,k,g,m,*rest=row.split()
+    z,one,se,reset,off,delta,sd=map(float,rest)
+    check(int(n)==2**int(k) and int(k)==4+2*(i//2) and g==("cube","ring")[i%2]
+          and int(m)>0 and se>0 and sd>0 and 0<z<1,"network or sample mismatch")
+    check(all(0<x<1-z for x in (one,reset,off)), "invalid report probabilities")
+    close(one-off,delta,2e-6)
+    check(any(v.get("fill")==("#00766b","#ad411e")[i%2]
+              and abs(float(v.get("cx"))-(614+86*(i//2)))<.01
+              and abs(float(v.get("cy"))-(429-1400*(one-.2)))<.01 for v in marks),
+          "incorrect one-event plot")
+for i,row in enumerate(local[17:21]):
+    n,m,alive,safe,s1,s6,s16=map(float,row.split())
+    check(n==32*4**i and m>0 and 1>s1>s6>s16>0 and alive>=safe
+          and abs(safe-.25)<.01 and abs(alive-math.exp(-1))<.01,"cycle controls")
+for s,t in zip(local[-1].split()[-3:],(1,6,16)):
+    close(float(s),(1+t)**(-.76),1e-6)
 tree_plot=ET.parse(p/"relay.svg")
 relay=(p/"relay.txt").read_text().splitlines()
 dots=tree_plot.findall(".//{http://www.w3.org/2000/svg}circle")

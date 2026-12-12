@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="534" viewBox="0 0 1120 534" role="img">
+  <title>Competition and recovery on the same links</title>
+  <desc>On a cycle with two neighbours, first survival drops below the power law. With growing degree, exactly one report is more likely on the ring than the hypercube. The two probabilities are close when recovery is off.</desc>
+  <rect width="1120" height="534" fill="white" />
+  <text x="32" y="43" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#132e40" text-anchor="start">Competition and recovery on the same links</text>
+  <text x="32" y="76" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#465e6e" text-anchor="start">Synthetic networks    /    Fresh starts    /    Report strength 0.76</text>
+  <line x1="32" y1="97" x2="1088" y2="97" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <line x1="534" y1="119" x2="534" y2="502" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="32" y="139" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#132e40" text-anchor="start">A    Probability of no report</text>
+  <text x="32" y="167" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#465e6e" text-anchor="start">2,048 units with two neighbours each</text>
+  <text x="563" y="139" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#132e40" text-anchor="start">B    Probability of exactly one report by time 6</text>
+  <text x="563" y="167" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#465e6e" text-anchor="start">Both networks have k neighbours per unit and 2ᵏ units</text>
+  <line x1="38" y1="202" x2="62" y2="202" stroke="#465e6e" stroke-width="3" stroke-dasharray="none" />
+  <text x="70" y="207" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#465e6e" text-anchor="start">Power law</text>
+  <circle cx="200" cy="202" fill="#ad411e" r="5" />
+  <text x="220" y="207" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#ad411e" text-anchor="start">Cycle</text>
+  <line x1="568" y1="202" x2="592" y2="202" stroke="#00766b" stroke-width="3" stroke-dasharray="none" />
+  <text x="600" y="207" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#00766b" text-anchor="start">Hypercube</text>
+  <line x1="730" y1="202" x2="754" y2="202" stroke="#ad411e" stroke-width="3" stroke-dasharray="none" />
+  <text x="762" y="207" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#ad411e" text-anchor="start">Ring</text>
+  <line x1="844" y1="202" x2="868" y2="202" stroke="#465e6e" stroke-width="2" stroke-dasharray="5 4" />
+  <text x="876" y="207" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#465e6e" text-anchor="start">Recovery off</text>
+  <line x1="80" y1="236.0" x2="480" y2="236.0" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="69" y="241.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">100%</text>
+  <line x1="80" y1="282.0133295846697" x2="480" y2="282.0133295846697" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="69" y="287.0133295846697" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">30%</text>
+  <line x1="80" y1="324.0" x2="480" y2="324.0" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="69" y="329.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">10%</text>
+  <line x1="80" y1="370.0133295846697" x2="480" y2="370.0133295846697" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="69" y="375.0133295846697" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">3%</text>
+  <line x1="80" y1="412.0" x2="480" y2="412.0" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="69" y="417.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">1%</text>
+  <text x="80" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">0</text>
+  <text x="180" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">4</text>
+  <text x="280" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">8</text>
+  <text x="380" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">12</text>
+  <text x="480" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">16</text>
+  <polyline points="80.00,236.00 82.50,238.77 85.00,241.30 87.50,243.62 90.00,245.77 92.50,247.78 95.00,249.65 97.50,251.41 100.00,253.07 102.50,254.64 105.00,256.13 107.50,257.55 110.00,258.90 112.50,260.19 115.00,261.43 117.50,262.61 120.00,263.75 122.50,264.85 125.00,265.91 127.50,266.93 130.00,267.91 132.50,268.86 135.00,269.78 137.50,270.68 140.00,271.55 142.50,272.39 145.00,273.21 147.50,274.00 150.00,274.78 152.50,275.53 155.00,276.27 157.50,276.98 160.00,277.68 162.50,278.37 165.00,279.03 167.50,279.69 170.00,280.33 172.50,280.95 175.00,281.56 177.50,282.16 180.00,282.75 182.50,283.32 185.00,283.89 187.50,284.44 190.00,284.98 192.50,285.52 195.00,286.04 197.50,286.55 200.00,287.06 202.50,287.55 205.00,288.04 207.50,288.52 210.00,289.00 212.50,289.46 215.00,289.92 217.50,290.37 220.00,290.81 222.50,291.25 225.00,291.68 227.50,292.10 230.00,292.52 232.50,292.93 235.00,293.34 237.50,293.74 240.00,294.13 242.50,294.52 245.00,294.91 247.50,295.29 250.00,295.66 252.50,296.03 255.00,296.40 257.50,296.76 260.00,297.12 262.50,297.47 265.00,297.82 267.50,298.16 270.00,298.50 272.50,298.84 275.00,299.17 277.50,299.50 280.00,299.82 282.50,300.14 285.00,300.46 287.50,300.77 290.00,301.08 292.50,301.39 295.00,301.69 297.50,302.00 300.00,302.29 302.50,302.59 305.00,302.88 307.50,303.17 310.00,303.46 312.50,303.74 315.00,304.02 317.50,304.30 320.00,304.57 322.50,304.85 325.00,305.12 327.50,305.38 330.00,305.65 332.50,305.91 335.00,306.17 337.50,306.43 340.00,306.69 342.50,306.94 345.00,307.19 347.50,307.44 350.00,307.69 352.50,307.93 355.00,308.18 357.50,308.42 360.00,308.66 362.50,308.89 365.00,309.13 367.50,309.36 370.00,309.59 372.50,309.82 375.00,310.05 377.50,310.28 380.00,310.50 382.50,310.72 385.00,310.94 387.50,311.16 390.00,311.38 392.50,311.60 395.00,311.81 397.50,312.02 400.00,312.24 402.50,312.44 405.00,312.65 407.50,312.86 410.00,313.07 412.50,313.27 415.00,313.47 417.50,313.67 420.00,313.87 422.50,314.07 425.00,314.27 427.50,314.46 430.00,314.66 432.50,314.85 435.00,315.04 437.50,315.23 440.00,315.42 442.50,315.61 445.00,315.80 447.50,315.98 450.00,316.17 452.50,316.35 455.00,316.53 457.50,316.71 460.00,316.89 462.50,317.07 465.00,317.25 467.50,317.43 470.00,317.60 472.50,317.78 475.00,317.95 477.50,318.12 480.00,318.29" fill="none" stroke="#465e6e" stroke-width="2.5" stroke-dasharray="none" />
+  <circle cx="105" cy="256.4503228656107" fill="#ad411e" r="5" />
+  <text x="116" y="261.4503228656107" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#ad411e" text-anchor="start">58.56%</text>
+  <circle cx="230" cy="314.1604176575238" fill="#ad411e" r="5" />
+  <text x="241" y="319.1604176575238" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#ad411e" text-anchor="start">12.94%</text>
+  <circle cx="480" cy="421.003978561915" fill="#ad411e" r="5" />
+  <text x="470" y="426.003978561915" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#ad411e" text-anchor="end">0.79%</text>
+  <text x="280" y="488" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#465e6e" text-anchor="middle">Time since preparation</text>
+  <text x="280" y="512" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">Logarithmic probability scale</text>
+  <line x1="614" y1="429.0" x2="1044" y2="429.0" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="604" y="434.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">20%</text>
+  <line x1="614" y1="373.0" x2="1044" y2="373.0" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="604" y="378.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">24%</text>
+  <line x1="614" y1="317.0" x2="1044" y2="317.0" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="604" y="322.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">28%</text>
+  <line x1="614" y1="261.0" x2="1044" y2="261.0" stroke="#d7e3e9" stroke-width="1" stroke-dasharray="none" />
+  <text x="604" y="266.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="end">32%</text>
+  <text x="614" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">4</text>
+  <text x="700" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">6</text>
+  <text x="786" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">8</text>
+  <text x="872" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">10</text>
+  <text x="958" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">12</text>
+  <text x="1044" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">14</text>
+  <polyline points="614.00,290.76 700.00,270.28 786.00,260.51 872.00,255.53 958.00,252.10 1044.00,249.76" fill="none" stroke="#00766b" stroke-width="2.5" stroke-dasharray="5 4" />
+  <polyline points="614.00,413.13 700.00,412.68 786.00,408.35 872.00,398.84 958.00,398.18 1044.00,399.11" fill="none" stroke="#00766b" stroke-width="2.5" stroke-dasharray="none" />
+  <line x1="614" y1="411.22252000000003" x2="614" y2="415.03668000000005" stroke="#00766b" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="614" cy="413.12960000000004" fill="#00766b" r="4" />
+  <line x1="700" y1="410.218832" x2="700" y2="415.141568" stroke="#00766b" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="700" cy="412.6802" fill="#00766b" r="4" />
+  <line x1="786" y1="405.27806400000003" x2="786" y2="411.41913600000004" stroke="#00766b" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="786" cy="408.34860000000003" fill="#00766b" r="4" />
+  <line x1="872" y1="394.88709600000004" x2="872" y2="402.795304" stroke="#00766b" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="872" cy="398.8412" fill="#00766b" r="4" />
+  <line x1="958" y1="392.935216" x2="958" y2="403.42278400000004" stroke="#00766b" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="958" cy="398.17900000000003" fill="#00766b" r="4" />
+  <line x1="1044" y1="390.956176" x2="1044" y2="407.261024" stroke="#00766b" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="1044" cy="399.1086" fill="#00766b" r="4" />
+  <polyline points="614.00,278.48 700.00,260.41 786.00,252.89 872.00,249.19 958.00,246.99 1044.00,245.31" fill="none" stroke="#ad411e" stroke-width="2.5" stroke-dasharray="5 4" />
+  <polyline points="614.00,408.23 700.00,404.44 786.00,389.87 872.00,354.42 958.00,315.82 1044.00,289.55" fill="none" stroke="#ad411e" stroke-width="2.5" stroke-dasharray="none" />
+  <line x1="614" y1="406.323864" x2="614" y2="410.132536" stroke="#ad411e" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="614" cy="408.2282" fill="#ad411e" r="4" />
+  <line x1="700" y1="402.239056" x2="700" y2="406.634944" stroke="#ad411e" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="700" cy="404.437" fill="#ad411e" r="4" />
+  <line x1="786" y1="387.63498400000003" x2="786" y2="392.102216" stroke="#ad411e" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="786" cy="389.8686" fill="#ad411e" r="4" />
+  <line x1="872" y1="352.41608" x2="872" y2="356.42232000000007" stroke="#ad411e" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="872" cy="354.41920000000005" fill="#ad411e" r="4" />
+  <line x1="958" y1="314.136384" x2="958" y2="317.50601600000005" stroke="#ad411e" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="958" cy="315.82120000000003" fill="#ad411e" r="4" />
+  <line x1="1044" y1="288.034168" x2="1044" y2="291.069032" stroke="#ad411e" stroke-width="2" stroke-dasharray="none" />
+  <circle cx="1044" cy="289.5516" fill="#ad411e" r="4" />
+  <text x="829" y="488" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#465e6e" text-anchor="middle">Neighbours per unit (k)</text>
+  <text x="829" y="512" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#465e6e" text-anchor="middle">Solid lines show recovery with ±1.96 simulation SE</text>
+</svg>

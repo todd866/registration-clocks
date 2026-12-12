@@ -8,6 +8,8 @@ Can two assemblies agree exactly on their first event, yet keep different time a
 
 ![Two equal-degree recovery trees, different event counts, and a reversal in the conditional second wait.](../results/relay.svg)
 
+Here competition is well mixed. A [second construction](local-clock.md) uses the very same links for competition and recovery. Its two first waits agree only in the limit.
+
 ## The question for renewal theory
 
 [Allegrini, Barbi, Grigolini & Paradisi (2006)](https://doi.org/10.1103/PhysRevE.73.046136) compared processes with the same marginal waiting law and different dynamics. [Boettcher, Robe & Sibani (2018)](https://doi.org/10.1103/PhysRevE.98.020602) contrasted renewal and log-Poisson accounts of aging in disordered materials. We ask when two such clocks can come from the same microscopic competition law. The connection to [Poudel, Sailza & Grigolini (2026)](https://doi.org/10.3389/fnetp.2026.1948000) is a proposed test of renewal from repeated preparations. The model has no calibration to a participant's EEG or heart rhythm.

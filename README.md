@@ -6,6 +6,14 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+### When does local competition produce a power law?
+
+Use the same neighbours for competition and recovery. For this model on regular graphs, the first waiting law converges to the power law on every fixed window **exactly when the number of neighbours per unit tends to infinity**. Even a vanishing fraction of the population can suffice. The wiring then determines how far recovery gets before the next report.
+
+At 16,384 units with 14 neighbours each, the estimated chance of exactly one report by time 6 was 22.1% on the hypercube and 30.0% on the ring. With recovery disabled it was 32.8% and 33.1%. The comparison uses synthetic preparations and a size-dependent speed.
+
+[Argument and figure](docs/local-clock.md) · [Lean](lean/LocalClock.lean) · [Rust](examples/local_clock.rs) · [Results](results/local_clock.txt)
+
 ### Same first wait, different clocks
 
 Give every unit the same number of neighbours in two networks and change only the wiring of recovery. On a balanced tree the signal can reach the population quickly enough for the next interval to start afresh. On a long spine with short side branches, reports can instead follow a Poisson clock in logarithmic time. The distinction depends on how quickly competition runs relative to each link.
@@ -74,12 +82,13 @@ For the full numerical run, including the figure and checks, use `scripts/reprod
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All eight Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All nine Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 
 | Question | Run with `cargo run --release` followed by the flag below | Result |
 |---|---|---|
+| What if competition and recovery share their links? | `--example local_clock` | [Cycle, hypercube and ring](results/local_clock.txt) |
 | Can fixed-degree wiring change the clock? | `--example relay` | [Paired trees and delayed recovery](results/relay.txt) |
 | Does the previous wait matter? | `--example recovery` | [Autonomous recovery and a permutation test](results/recovery.txt) |
 | Can pairwise competition generate the waiting law? | `--example competition` | [First report, selective probes and resolution](results/competition.txt) |
