@@ -9,6 +9,7 @@ cargo run --locked --offline --release -- --csv > out/clocks.csv
 for x in observables pulse figure9 passage deadline competition recovery relay local_clock clock_shadow timing_echo prime_time; do
   cargo run --locked --offline --release --example "$x" > "out/$x.txt"
 done
+cargo run --locked --offline --release --example prime_window > out/prime_window.csv
 cargo run --locked --offline --release --example timing_echo -- --csv > out/timing_echo.csv
 cargo run --locked --offline --release --example timing_echo -- --csv repeat > out/timing_repeat.csv
 cargo run --locked --offline --release --example timing_echo -- --faces > out/timing_faces.csv
@@ -27,5 +28,6 @@ python3 scripts/relay_plot.py out
 python3 scripts/local_clock_plot.py out
 python3 scripts/clock_shadow_plot.py out
 python3 scripts/timing_echo_plot.py out
+python3 scripts/prime_window_plot.py out
 python3 scripts/plot.py out
 python3 scripts/check.py

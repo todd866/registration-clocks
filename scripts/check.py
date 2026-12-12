@@ -25,6 +25,22 @@ for name in ('figure9','observables','pulse','passage','clocks','deadline','comp
     text=(p / (name+'.txt')).read_text()
     check(len(text.splitlines())>=5,name+' truncated')
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
+ET.parse(p / "prime_window.svg")
+with (p/"prime_window.csv").open() as f, open("results/prime_window.csv") as ref:
+    windows = list(csv.DictReader(f))
+    expected = list(csv.DictReader(ref))
+check(len(windows)==len(expected)==11, "wrong number of prime windows")
+for j,(row,ref) in enumerate(zip(windows,expected)):
+    count = int(row["count"])
+    check(count==2**j, "unexpected prime count")
+    for key in row:
+        close(float(row[key]),float(ref[key]),2e-7)
+    close(float(row["s"]),count*math.log(4),1e-7)
+    close(float(row["loss_per_gate"]),float(row["minus_log_mean"])/count,1e-7)
+    close(float(row["limit_per_gate"]),math.log(4),1e-7)
+    close(float(row["long_run_loss_per_gate"]),math.log(2),1e-7)
+    check(0<=float(row["one_active_loss"])<=float(row["minus_log_mean"]), "switched gate comparison")
+    check(0<=float(row["quadrature_change"])<0.001,"window quadrature instability")
 prime_rows=(p/"prime_time.txt").read_text().splitlines()
 primes=[2,3,5,7,11,13,17,19]
 for n in range(1,9):

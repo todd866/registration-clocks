@@ -1,0 +1,27 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Group prime
+PrimeWindow.lean 3a763f530956ccc2c9cb732328bfdc259ac542202b4b3bd5c8aa98b56db62bf9
+'PrimeWindow.phase_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.nonneg_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.integrable_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.period_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.mean_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.cover_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.affine_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.one_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.positive_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.subset_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.recruitment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.excess_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.concurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ClockObstruction.lean 8bdac5a03267dbbfe10cd0da8b3eff74e5ce04333b6d6381cd206ff4ecd2d15a
+'PrimeWindow.finite_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWindow.compact_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean audit complete. 18 declarations.
+Lean export SHA256 0d21bea1836e122f9a685396b285edb2216b5a2297671e0868d2960e27140830
+Nanoda: Checked 44484 declarations with no errors
+Negative control rejected the altered proof by type mismatch.
