@@ -1,0 +1,5 @@
+'PairKnowledge.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairKnowledge.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairKnowledge.antipodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairKnowledge.pair_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairKnowledge.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]

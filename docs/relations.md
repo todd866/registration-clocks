@@ -46,7 +46,7 @@ This score is one chosen aggregation rule. Pairing, the circular state space, th
 
 Suppose every allowed transition can be traversed in both directions. A scalar required to be nondecreasing on **every** such transition must take equal values at both ends. Lean proves this elementary implication in `reversible_flat`. Reversibility of equations alone does not imply that an observer's actual record includes both orientations.
 
-A possible next construction would distinguish records by what other records are recoverable from them. If one record contains another, that gives a candidate information order. Inclusion alone supplies neither a physical arrow nor a duration. Branching, spatial distance and a common time coordinate would each require further justification.
+The [record-order construction](record-order.md) distinguishes records by what other records are recoverable from them. If one record contains another, that gives a candidate information order. Inclusion alone supplies neither a physical arrow nor a duration. Branching, spatial distance and a common time coordinate would each require further justification.
 
 [Lean source](../lean/RelationOnly.lean) · [Axiom checks](../results/axioms/RelationOnly.txt) · [Independent replay](../results/relations_audit.txt)
 

@@ -1,0 +1,5 @@
+labels,masks,classes,ordered_checks,incomparable_pairs,redundant_additions,all_additions,unsigned_classes,unsigned_redundant
+2,2,2,4,0,0,1,2,0
+3,8,5,64,3,3,12,8,0
+4,64,15,4096,60,96,192,64,0
+5,1024,52,1048576,1020,3620,5120,1024,0

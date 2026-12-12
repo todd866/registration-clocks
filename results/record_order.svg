@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="570" viewBox="0 0 1060 570" role="img">
+<title>Which comparisons can be recovered?</title>
+<desc>Three phase labels yield five equivalent measurement classes for signed differences and eight for overlap alone. Lines run from each smaller class to the next larger one.</desc>
+<rect width="1060" height="570" fill="#f8fafb"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="38" y="45" fill="#102d43" font-size="30" text-anchor="start" font-weight="700">Same three phases, different records</text>
+<text x="38" y="78" fill="#476275" font-size="18" text-anchor="start" font-weight="400">Read upward. Each box lists the comparisons that can be recovered exactly from the retained readings.</text>
+<text x="269" y="123" fill="#14588a" font-size="21" text-anchor="middle" font-weight="700">Signed differences  ·  5 classes</text>
+<text x="791" y="123" fill="#00695b" font-size="21" text-anchor="middle" font-weight="700">Overlap alone  ·  8 classes</text>
+<path d="M269 437 L111 305" stroke="#14588a" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M269 437 L269 305" stroke="#14588a" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M269 437 L427 305" stroke="#14588a" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M111 305 L269 173" stroke="#14588a" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M269 305 L269 173" stroke="#14588a" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M427 305 L269 173" stroke="#14588a" stroke-opacity=".55" stroke-width="2.4"/>
+<rect x="211" y="418" width="116" height="38" rx="10" fill="#14588a"/>
+<text x="269" y="443" fill="white" font-size="16" text-anchor="middle" font-weight="600">None</text>
+<rect x="53" y="286" width="116" height="38" rx="10" fill="#14588a"/>
+<text x="111" y="311" fill="white" font-size="16" text-anchor="middle" font-weight="600">AB</text>
+<rect x="211" y="286" width="116" height="38" rx="10" fill="#14588a"/>
+<text x="269" y="311" fill="white" font-size="16" text-anchor="middle" font-weight="600">BC</text>
+<rect x="369" y="286" width="116" height="38" rx="10" fill="#14588a"/>
+<text x="427" y="311" fill="white" font-size="16" text-anchor="middle" font-weight="600">AC</text>
+<rect x="211" y="154" width="116" height="38" rx="10" fill="#14588a"/>
+<text x="269" y="179" fill="white" font-size="16" text-anchor="middle" font-weight="600">All three</text>
+<path d="M791 437 L633 349" stroke="#00695b" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M791 437 L791 349" stroke="#00695b" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M791 437 L949 349" stroke="#00695b" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M633 349 L633 261" stroke="#00695b" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M633 349 L791 261" stroke="#00695b" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M791 349 L633 261" stroke="#00695b" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M791 349 L949 261" stroke="#00695b" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M633 261 L791 173" stroke="#00695b" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M949 349 L791 261" stroke="#00695b" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M949 349 L949 261" stroke="#00695b" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M791 261 L791 173" stroke="#00695b" stroke-opacity=".55" stroke-width="2.4"/>
+<path d="M949 261 L791 173" stroke="#00695b" stroke-opacity=".55" stroke-width="2.4"/>
+<rect x="733" y="418" width="116" height="38" rx="10" fill="#00695b"/>
+<text x="791" y="443" fill="white" font-size="16" text-anchor="middle" font-weight="600">None</text>
+<rect x="575" y="330" width="116" height="38" rx="10" fill="#00695b"/>
+<text x="633" y="355" fill="white" font-size="16" text-anchor="middle" font-weight="600">AB</text>
+<rect x="733" y="330" width="116" height="38" rx="10" fill="#00695b"/>
+<text x="791" y="355" fill="white" font-size="16" text-anchor="middle" font-weight="600">BC</text>
+<rect x="575" y="242" width="116" height="38" rx="10" fill="#00695b"/>
+<text x="633" y="267" fill="white" font-size="16" text-anchor="middle" font-weight="600">AB + BC</text>
+<rect x="891" y="330" width="116" height="38" rx="10" fill="#00695b"/>
+<text x="949" y="355" fill="white" font-size="16" text-anchor="middle" font-weight="600">AC</text>
+<rect x="733" y="242" width="116" height="38" rx="10" fill="#00695b"/>
+<text x="791" y="267" fill="white" font-size="16" text-anchor="middle" font-weight="600">AB + AC</text>
+<rect x="891" y="242" width="116" height="38" rx="10" fill="#00695b"/>
+<text x="949" y="267" fill="white" font-size="16" text-anchor="middle" font-weight="600">BC + AC</text>
+<rect x="733" y="154" width="116" height="38" rx="10" fill="#00695b"/>
+<text x="791" y="179" fill="white" font-size="16" text-anchor="middle" font-weight="600">All three</text>
+<text x="269" y="496" fill="#14588a" font-size="18" text-anchor="middle" font-weight="600">Any two determine the third.</text>
+<text x="791" y="496" fill="#00695b" font-size="18" text-anchor="middle" font-weight="600">Each pair can supply new information.</text>
+<text x="38" y="541" fill="#476275" font-size="17" text-anchor="start" font-weight="400">Lines indicate information inclusion. The diagram assigns no time, distance or direction of physical motion.</text>
+</g></svg>

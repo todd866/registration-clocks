@@ -84,14 +84,22 @@ def replay(folder, modules):
         shutil.copyfile(LEAN/src.name, src)
         body = src.read_text()
         require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", body), "Proof shortcut")
-        namespace = "BeatClock." if module.startswith("Beat") else (module+"." if module in ("ClockSlice", "ClockBalance", "ProfileClock", "LocalProfile", "RelationOnly") else "PrimeWindow.")
+        namespace = module + "."
+        if module.startswith("Beat"):
+            namespace = "BeatClock."
+        elif module in WINDOWS:
+            namespace = "PrimeWindow."
         targets = [namespace+n for n in re.findall(r"^theorem (\w+)", body, re.M)]
         require(len(set(targets)) == len(targets) == count, "Missing theorem")
         log = subprocess.check_output(["lean", "-j1", "-s65536", "-DwarningAsError=true",
             "-o", module+".olean", src.name], cwd=folder, env=env, text=True)
         audits = re.findall(r"'([\w.]+)' depends on axioms: \[([^\]]*)\]", log)
         require([n for n,_ in audits] == targets, "Missing audit")
-        require(all(set(a.split(", ")) == set(AXIOMS) for _,a in audits), "Unexpected axioms")
+        # Several elementary group identities in RecordOrder use propext alone.
+        for _, listing in audits:
+            used = set(listing.split(", "))
+            require(used == set(AXIOMS) or (module == "RecordOrder" and used == {"propext"}),
+                    "Unexpected axioms")
         print(src.name, sha(src))
         print(log, end="", flush=True)
         names.extend(targets)
@@ -113,6 +121,7 @@ def replay(folder, modules):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--records", action="store_true", help="replay signed and unsigned record order proofs")
     group.add_argument("--relations", action="store_true", help="replay the static phase comparison")
     group.add_argument("--balance", action="store_true", help="replay conservation and collapse bounds")
     group.add_argument("--slice", action="store_true", help="replay the local fluid clock tests")
@@ -125,4 +134,6 @@ if __name__ == "__main__":
             modules = {"ClockSlice": 12, "ClockBalance": 11, "ProfileClock": 3, "LocalProfile": 5}
         if opts.relations:
             modules = {"PrimeWindow": 16, "BeatClock": 17, "RelationOnly": 13}
+        if opts.records:
+            modules = {"PrimeWindow": 16, "BeatClock": 17, "RelationOnly": 13, "RecordOrder": 12, "PairKnowledge": 5}
         replay(Path(temp), modules)

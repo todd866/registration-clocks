@@ -6,6 +6,12 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+### Can records be ordered before a clock is specified?
+
+Two signed phase differences can settle a third. With overlap readings the same deduction can fail. [The record comparison](docs/record-order.md) constructs a partial order from recoverability, checks when a reversible write is readable, and bounds the number of coordinates needed to represent that order.
+
+[Diagram](results/record_order.svg) · [Signed differences](lean/RecordOrder.lean) · [Overlap detector](lean/PairKnowledge.lean) · [Rust](examples/record_order.rs)
+
 ### Which assumptions come before a clock?
 
 [What we assume about space and time](docs/relations.md) separates an unordered phase comparison from models that already supply a real parameter or a spatial field. The beat detector depends on an angular reference. A [second readout](lean/RelationOnly.lean) removes that dependence and requires no timeline. It produces a static score.
@@ -142,12 +148,13 @@ For the full numerical run, including the figures and checks, use `scripts/repro
 scripts/check-lean.sh
 ```
 
-The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All twenty-six Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
+The first Lean run fetches pinned dependencies. The reference run used Lean and Mathlib 4.36.0 and Cargo 1.99.1. All twenty-eight Lean files are checked with warnings treated as errors. The script also checks the [axiom reports](results/axioms/) against the standard Lean axioms.
 
 ### Follow the paper
 
 | Question | Run with `cargo run --release` followed by the flag below | Result |
 |---|---|---|
+| What can a record determine? | `--example record_order` | [Recovery and ordering](docs/record-order.md) |
 | How do local clocks affect conservation? | `--example clock_balance` | [Mass, momentum and energy](docs/clock-balance.md) |
 | Can two flow modes distinguish a local clock? | `--example clock_slice` | [Two shear modes](docs/clock-slice.md) |
 | Can participation change autonomously? | `--example beat_clock` | [Beat clock](docs/beat-clock.md) |

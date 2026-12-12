@@ -27,6 +27,21 @@ for name in ('figure9','observables','pulse','passage','clocks','deadline','comp
     check(not {'nan','inf','-inf'}.intersection(text.lower().split()),name+' nonfinite')
 ET.parse(p / "prime_window.svg")
 ET.parse(p / "window_density.svg")
+ET.parse(p / "record_order.svg")
+with (p / "record_order.csv").open() as inp:
+    records = list(csv.DictReader(inp))
+check(len(records)==4, "record order trial count")
+for n, row in enumerate(records, 2):
+    edges = math.comb(n,2)
+    total = 2**edges
+    check(int(row["labels"])==n and int(row["masks"])==total, "record count")
+    check(int(row["ordered_checks"])==total**2, "ordered comparisons")
+    check(int(row["classes"])==[2,5,15,52][n-2], "partition count")
+    check(int(row["incomparable_pairs"])==[0,3,60,1020][n-2], "incomparable classes")
+    check(int(row["all_additions"])==edges*total//2, "one-edge extensions")
+    check(int(row["redundant_additions"])==[0,3,96,3620][n-2], "redundant comparisons")
+    check(int(row["unsigned_classes"])==total and int(row["unsigned_redundant"])==0,
+          "unsigned pair ambiguity")
 ET.parse(p / "clock_balance.svg")
 with (p / "clock_balance.csv").open() as inp:
     balances = list(csv.DictReader(inp))

@@ -5,10 +5,10 @@ cd "$(dirname "$0")/../lean"
 mkdir -p ../out/axioms ../out/olean
 # Build the local imports before their dependants.
 export LEAN_PATH="$PWD/../out/olean${LEAN_PATH:+:$LEAN_PATH}"
-for name in ClockShadow TimingEcho PrimeTime PrimeWindow ClockObstruction WindowDensity SwitchWindow BeatClock RelationOnly BeatLimit BeatReturn BeatBudget BeatSensor ClockSlice ClockBalance ProfileClock LocalProfile LocalClock Relay Recovery Competition Release Registration ParallelConstruction Pulse Passage; do
+for name in ClockShadow TimingEcho PrimeTime PrimeWindow ClockObstruction WindowDensity SwitchWindow BeatClock RecordOrder RelationOnly PairKnowledge BeatLimit BeatReturn BeatBudget BeatSensor ClockSlice ClockBalance ProfileClock LocalProfile LocalClock Relay Recovery Competition Release Registration ParallelConstruction Pulse Passage; do
   log="../out/axioms/$name.txt"
   set --
-  if [ "$name" = ClockShadow ] || [ "$name" = PrimeWindow ] || [ "$name" = WindowDensity ] || [ "$name" = BeatClock ] || [ "$name" = BeatLimit ] || [ "$name" = BeatReturn ] || [ "$name" = ClockSlice ] || [ "$name" = ClockBalance ] || [ "$name" = ProfileClock ]; then
+  if [ "$name" = ClockShadow ] || [ "$name" = PrimeWindow ] || [ "$name" = WindowDensity ] || [ "$name" = BeatClock ] || [ "$name" = BeatLimit ] || [ "$name" = BeatReturn ] || [ "$name" = ClockSlice ] || [ "$name" = ClockBalance ] || [ "$name" = ProfileClock ] || [ "$name" = RecordOrder ] || [ "$name" = RelationOnly ]; then
     set -- -o "../out/olean/$name.olean"
   fi
   lake env lean -DwarningAsError=true "$@" "$name.lean" > "$log" || { cat "$log"; exit 1; }
