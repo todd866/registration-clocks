@@ -18,6 +18,8 @@ if [ -n "${CHI_DATA:-}" ]; then
   python3 scripts/chi.py --directory "$CHI_DATA"
   cargo test --locked --offline --release --bin baselines -- --ignored
 fi
+# The checks compare the Chi output with the default-fraction reference.
+unset CHI_TAIL_FRACTION
 cargo run --locked --offline --release --bin baselines > out/baselines.json
 cargo run --locked --offline --release --example competition -- --csv > out/competition.csv
 python3 scripts/contrast.py out > out/contrast.txt

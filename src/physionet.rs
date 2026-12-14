@@ -13,7 +13,7 @@
 //! at most 1.31 s to at least 5.23 s) and splits the record, so a wait does
 //! not cross it.
 //!
-//! The Hill estimator uses the upper fraction `TAIL_FRACTION` of the waits.
+//! The Hill estimator uses a configurable upper fraction of the waits.
 //! For ψ(τ) ∝ τ^{−μ} the survival is Ψ(τ) ∝ τ^{−(μ−1)}, so
 //! μ = 1 + 1/H with H the mean log excess over the next-lower order statistic.
 //! The survival fit is ordinary least squares of ln(j/n) on ln(τ) on that same
@@ -70,6 +70,7 @@ pub struct Groups {
 }
 
 pub struct Report {
+    tail_fraction: f64,
     pub subjects: Vec<Subject>,
     pub groups: Groups,
     pub hea_files: usize,
@@ -271,18 +272,18 @@ fn read_record(path: &Path) -> Result<(Vec<Vec<Beat>>, usize, f64), String> {
     Ok((segments, n_gaps, t1 - t0))
 }
 
-fn window_from_file(path: &Path) -> Result<Window, String> {
+fn window_from_file(path: &Path, tail_fraction: f64) -> Result<Window, String> {
     let (segments, n_gaps, duration_s) = read_record(path)?;
     let n_beats = segments.iter().map(|s| s.len()).sum();
     let (mean_rr_s, n_events, waits) = waiting_times(&segments);
-    let hill = hill_tail(&waits, TAIL_FRACTION).ok_or_else(|| {
+    let hill = hill_tail(&waits, tail_fraction).ok_or_else(|| {
         format!(
             "{}: Hill tail too short ({} waits)",
             path.display(),
             waits.len()
         )
     })?;
-    let survival = survival_fit(&waits, TAIL_FRACTION).ok_or_else(|| {
+    let survival = survival_fit(&waits, tail_fraction).ok_or_else(|| {
         format!(
             "{}: survival fit too short ({} waits)",
             path.display(),
@@ -378,17 +379,18 @@ fn respiration_name_hits(dir: &Path) -> Result<usize, String> {
     Ok(hits)
 }
 
-pub fn load_report(dir: &Path) -> Result<Report, String> {
+pub fn load_report(dir: &Path, tail_fraction: f64) -> Result<Report, String> {
     let mut subjects = Vec::with_capacity(8);
     for id in 1..=8 {
-        let pre = window_from_file(&dir.join("chi").join(format!("C{id}.pre")))?;
-        let med = window_from_file(&dir.join("chi").join(format!("C{id}.med")))?;
+        let pre = window_from_file(&dir.join("chi").join(format!("C{id}.pre")), tail_fraction)?;
+        let med = window_from_file(&dir.join("chi").join(format!("C{id}.med")), tail_fraction)?;
         subjects.push(Subject { id, pre, med });
     }
     let groups = count_groups(&dir.join("RECORDS"))?;
     let (hea_files, hea_signal_channels) = hea_channels(dir)?;
     let respiration_name_hits = respiration_name_hits(dir)?;
     Ok(Report {
+        tail_fraction,
         subjects,
         groups,
         hea_files,
@@ -419,17 +421,23 @@ fn window_json(w: &Window) -> String {
     )
 }
 
-pub fn json_object() -> String {
-    let dir = data_dir();
+pub fn json_object(dir: &Path, tail_fraction: f64) -> Result<String, String> {
     if !dir.join("chi").is_dir() {
-        return r#"{
+        return Ok(format!(
+            r#"{{
     "status": "not_run",
     "label": "our re-analysis",
+    "estimators": {{"hill_tail_fraction": {tail_fraction}}},
     "reason": "No optional Chi files supplied. See docs/methods.md"
-  }"#
-        .to_string();
+  }}"#
+        ));
     }
-    let report = load_report(&dir).expect("physionet chi records");
+    let report = load_report(dir, tail_fraction)?;
+    Ok(report_json(&report))
+}
+
+pub fn report_json(report: &Report) -> String {
+    let tail_fraction = report.tail_fraction;
     let mut subjects = String::new();
     let mut n_hill_rise = 0usize;
     let mut n_surv_rise = 0usize;
@@ -493,8 +501,8 @@ pub fn json_object() -> String {
     }},
     "event_definition": "Threshold-crossing proxy, our re-analysis. Stripe width s is not given for Figure 11, so events are crossings of the record-mean RR in either direction. Waits are elapsed annotated seconds and do not cross a gap above 2 s. Not the paper's unpublished stripe set.",
     "estimators": {{
-      "hill_tail_fraction": 0.20,
-      "hill": "mu = 1 + 1/H on the upper 0.20, H = mean ln(tau/u), u the next-lower order statistic",
+      "hill_tail_fraction": {tail_fraction},
+      "hill": "mu = 1 + 1/H, H = mean ln(tau/u) over strict exceedances of u, the next-lower order statistic",
       "survival": "OLS of ln(j/n) on ln(tau) for the same upper fraction; mu = 1 - slope"
     }},
     "floor_mu": 1.5,
@@ -512,7 +520,7 @@ pub fn json_object() -> String {
       "paper_pre": 2.29,
       "paper_med": 2.59,
       "values_match_paper": false,
-      "note": "Same direction as the printed rise 2.29 to 2.59. The values are not those numbers."
+      "note": "The paper's estimates use a different event definition."
     }},
     "n_subjects": 8,
     "n_hill_rise": {nhr},

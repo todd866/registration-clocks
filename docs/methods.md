@@ -75,4 +75,14 @@ CHI_DATA="$PWD/data" scripts/reproduce.sh
 
 Or set `CHI_DATA` to a pre-existing v1.0.0 `data` directory. The public source is acknowledged in [SOURCES.md](../SOURCES.md). No raw recordings are bundled.
 
-From elapsed seconds and heart rate obtain RR as 60/HR. Split at gaps above 2 seconds. Measure crossings in either direction of each record's mean RR. Fit the upper tenth of inter-crossing durations by Hill and log-survival regression. Both estimates rise in seven of eight paired records. For C2, Hill gives 1.838 to 3.653 and survival regression 1.917 to 3.164. The published example gives approximately 2.29 to 2.59. The proxy agrees in direction but changes the inferred exponent regime. A sensitivity sweep and the authors' actual event definitions are needed before interpretation.
+From elapsed seconds and heart rate obtain RR as 60/HR. Split at gaps above 2 seconds. Measure crossings in either direction of each record's mean RR. By default, fit the upper fifth (20%) of inter-crossing durations by Hill and log-survival regression. In the archived 20% run, both estimates rose during meditation in seven of eight paired records. For C2, Hill gives 1.838 to 3.653 and survival regression gives 1.917 to 3.164. These are fitted exponents for this crossing rule and tail fraction. The comparison alone cannot establish a transition between finite-mean and infinite-mean renewal regimes. [Archived Chi run](../results/baselines-chi.json)
+
+For a single run at a different fraction, set `CHI_TAIL_FRACTION` to a number strictly between 0 and 1. Both fits require at least 20 tail observations, and Hill counts only strict exceedances of its threshold. The JSON records the fraction in `physionet.estimators.hill_tail_fraction`. The reference reproduction script uses the default.
+
+```sh
+CHI_DATA="$PWD/data" CHI_TAIL_FRACTION=0.10 cargo run --locked --offline --release --bin baselines
+```
+
+The measured exponent depends on which events are registered as well as on the underlying waiting law. In the Lean model, timing actual sign changes combines a geometric number of latent waits into a single observed wait. A separate construction shows how a power in the registration rule changes the exponent of the measured distribution. [Visible waiting-time transform](../lean/Registration.lean#L116) · [Registration exponent](../lean/Pulse.lean#L159)
+
+What changes at a 10% tail is recorded in [sensitivity.md](sensitivity.md).

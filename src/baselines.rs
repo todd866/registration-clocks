@@ -3,7 +3,7 @@
 
 mod physionet;
 
-use std::sync::OnceLock;
+use std::process::ExitCode;
 
 const PI: f64 = std::f64::consts::PI;
 
@@ -526,7 +526,7 @@ struct Summary {
     c7_bottleneck_mu: f64,
 }
 
-fn compute() -> Summary {
+fn compute(phy: &str) -> Summary {
     let (s155, r155, n155) = renewal_slope(1.55, 3);
     let (s180, r180, n180) = renewal_slope(1.80, 4);
     let (s250, r250, n250) = renewal_slope(2.50, 5);
@@ -585,7 +585,6 @@ fn compute() -> Summary {
     let bottle = bottleneck_mu(42);
 
     let z_inv = [1.84 / 0.84, 1.76 / 0.76, 1.83 / 0.83];
-    let phy = physionet::json_object();
 
     let json = format!(
         r#"{{
@@ -764,18 +763,38 @@ fn compute() -> Summary {
     }
 }
 
-fn summary() -> &'static Summary {
-    static CELL: OnceLock<Summary> = OnceLock::new();
-    CELL.get_or_init(compute)
+fn chi_json() -> Result<String, String> {
+    let fraction = match std::env::var("CHI_TAIL_FRACTION") {
+        Ok(value) => value.parse::<f64>().ok().filter(|&f| 0.0 < f && f < 1.0),
+        Err(std::env::VarError::NotPresent) => Some(physionet::TAIL_FRACTION),
+        Err(std::env::VarError::NotUnicode(_)) => None,
+    }
+    .ok_or("CHI_TAIL_FRACTION must be a number strictly between 0 and 1")?;
+    physionet::json_object(&physionet::data_dir(), fraction)
 }
 
-fn main() {
-    println!("{}", summary().json.trim_end());
+fn main() -> ExitCode {
+    match chi_json() {
+        Ok(phy) => {
+            println!("{}", compute(&phy).json.trim_end());
+            ExitCode::SUCCESS
+        }
+        Err(error) => {
+            eprintln!("{error}");
+            ExitCode::FAILURE
+        }
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::OnceLock;
+
+    fn summary() -> &'static Summary {
+        static CELL: OnceLock<Summary> = OnceLock::new();
+        CELL.get_or_init(|| compute("null"))
+    }
 
     #[test]
     fn c1_rate_decays_as_mu_minus_2_only_below_the_boundary() {
@@ -1004,6 +1023,18 @@ mod tests {
     }
 
     #[test]
+    fn c8_hill_tail_counts_for_345_distinct_waits() {
+        let waits: Vec<_> = (1..=345).map(f64::from).collect();
+        assert_eq!(
+            physionet::hill_tail(&waits, physionet::TAIL_FRACTION)
+                .unwrap()
+                .k,
+            69
+        );
+        assert_eq!(physionet::hill_tail(&waits, 0.10).unwrap().k, 34);
+    }
+
+    #[test]
     #[ignore = "requires the optional PhysioNet data directory"]
     fn c8_chi_mean_crossing_rises_for_c2_and_clears_the_floor() {
         let dir = physionet::data_dir();
@@ -1011,7 +1042,18 @@ mod tests {
             dir.join("chi").is_dir(),
             "Set CHI_DATA to the PhysioNet data directory"
         );
-        let report = physionet::load_report(&dir).expect("chi records");
+        let report = physionet::load_report(&dir, physionet::TAIL_FRACTION).expect("chi records");
+        let json = physionet::report_json(&report);
+        let reference = include_str!("../results/baselines-chi.json");
+        for id in 1..=8 {
+            let key = format!("      \"C{id}\": ");
+            let expected = reference
+                .lines()
+                .find(|line| line.starts_with(&key))
+                .unwrap();
+            let actual = json.lines().find(|line| line.starts_with(&key)).unwrap();
+            assert_eq!(actual, expected, "20% reference for C{id}");
+        }
         assert_eq!(report.subjects.len(), 8);
         assert_eq!(report.groups.chi, 16);
         assert_eq!(report.groups.other, 0);
@@ -1019,6 +1061,11 @@ mod tests {
         assert_eq!(report.respiration_name_hits, 0);
         let c2 = &report.subjects[1];
         assert_eq!(c2.id, 2);
+        assert_eq!(c2.pre.n_waits, 345);
+        assert_eq!(c2.pre.hill.k, 69);
+        let narrow = physionet::load_report(&dir, 0.10).expect("chi records at 10%");
+        assert_eq!(narrow.subjects[1].pre.n_waits, 345);
+        assert_eq!(narrow.subjects[1].pre.hill.k, 34);
         assert!(
             c2.med.hill.mu > c2.pre.hill.mu,
             "C2 Hill {} -> {}",

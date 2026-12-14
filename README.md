@@ -129,6 +129,10 @@ The first Lean run fetches pinned dependencies. The reference run used Lean and 
 | Which distinctions survive the lock? | `--example pulse` | [Release, measurement origin and order controls](results/pulse.txt) |
 | How do renewal aging, intermittency and common drive compare? | `--bin baselines` | [Reference run including optional Chi](results/baselines-chi.json) |
 
+In the archived Chi analysis, mean-crossing tail estimates rose during meditation for seven of eight participants with both estimators. The fits used the upper fifth (20%) of the waits. This comparison alone cannot establish a transition between finite-mean and infinite-mean renewal regimes. [Chi methods and reproduction](docs/methods.md#optional-chi-check)
+
+An event rule determines which intervals enter a tail fit. For example, the Lean model for actual sign changes combines a geometric number of latent waits into each observed wait. A separate model shows how the registration rule can change the measured exponent. [Visible waiting-time transform](lean/Registration.lean#L116) · [Registration exponent](lean/Pulse.lean#L159)
+
 ### From the clock to the underlying system
 
 A [countably connected model](docs/whole.md) gives every component a nonzero influence on every other one. A weighted average concentrates around a common coordinate. Under a specific registration rule the remaining differences change sign on each event. Two preparations can have exactly the same entire sequence of waits, yet differ on a local probe after release. A reset control matches the pooled first-wait distribution too. The discriminating measurement is conditional on the earlier preparation and event count.
