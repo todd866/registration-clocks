@@ -23,6 +23,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 pub const TAIL_FRACTION: f64 = 0.20;
+pub const MIN_TAIL_WAITS: usize = 20;
 pub const GAP_SPLIT_S: f64 = 2.0;
 pub const FLOOR_MU: f64 = 1.5;
 
@@ -84,7 +85,7 @@ pub fn data_dir() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("data"))
 }
 
-fn jf(x: f64) -> String {
+pub fn jf(x: f64) -> String {
     if x.is_finite() {
         format!("{x:.6}")
     } else {
@@ -92,7 +93,7 @@ fn jf(x: f64) -> String {
     }
 }
 
-fn sorted_positive(samples: &[f64]) -> Vec<f64> {
+pub fn sorted_positive(samples: &[f64]) -> Vec<f64> {
     let mut xs: Vec<f64> = samples
         .iter()
         .copied()
@@ -106,12 +107,16 @@ fn sorted_positive(samples: &[f64]) -> Vec<f64> {
 /// next order statistic below those `k` points, and only strict exceedances enter H.
 pub fn hill_tail(samples: &[f64], frac: f64) -> Option<HillEst> {
     let xs = sorted_positive(samples);
+    hill_sorted(&xs, frac)
+}
+
+pub fn hill_sorted(xs: &[f64], frac: f64) -> Option<HillEst> {
     let n = xs.len();
     if n < 2 || !(0.0 < frac && frac < 1.0) {
         return None;
     }
     let k = (frac * n as f64).floor() as usize;
-    if k < 20 || n < k + 1 {
+    if k < MIN_TAIL_WAITS || n < k + 1 {
         return None;
     }
     let u = xs[n - k - 1];
@@ -126,7 +131,7 @@ pub fn hill_tail(samples: &[f64], frac: f64) -> Option<HillEst> {
             used += 1;
         }
     }
-    if used < 20 || s <= 0.0 {
+    if used < MIN_TAIL_WAITS || s <= 0.0 {
         return None;
     }
     let mu = 1.0 + used as f64 / s;
@@ -137,12 +142,16 @@ pub fn hill_tail(samples: &[f64], frac: f64) -> Option<HillEst> {
 /// the empirical survival is j/n.
 pub fn survival_fit(samples: &[f64], frac: f64) -> Option<SurvEst> {
     let xs = sorted_positive(samples);
+    survival_sorted(&xs, frac)
+}
+
+pub fn survival_sorted(xs: &[f64], frac: f64) -> Option<SurvEst> {
     let n = xs.len();
     if n < 2 || !(0.0 < frac && frac < 1.0) {
         return None;
     }
     let k = (frac * n as f64).floor() as usize;
-    if k < 20 {
+    if k < MIN_TAIL_WAITS {
         return None;
     }
     let mut pts: Vec<(f64, f64)> = Vec::with_capacity(k);
@@ -152,7 +161,7 @@ pub fn survival_fit(samples: &[f64], frac: f64) -> Option<SurvEst> {
             pts.push((tau.ln(), (j as f64 / n as f64).ln()));
         }
     }
-    if pts.len() < 20 {
+    if pts.len() < MIN_TAIL_WAITS {
         return None;
     }
     let m = pts.len() as f64;
@@ -179,43 +188,53 @@ pub fn survival_fit(samples: &[f64], frac: f64) -> Option<SurvEst> {
     })
 }
 
-/// Mean-crossing waits. Segments are already split at dropouts.
-pub fn waiting_times(segments: &[Vec<Beat>]) -> (f64, usize, Vec<f64>) {
+pub fn mean_rr(segments: &[Vec<Beat>]) -> f64 {
     let n_beats = segments.iter().map(|s| s.len()).sum::<usize>();
-    if n_beats == 0 {
-        return (f64::NAN, 0, Vec::new());
-    }
-    let mean = segments
+    segments
         .iter()
         .flat_map(|s| s.iter())
         .map(|b| b.rr)
         .sum::<f64>()
-        / n_beats as f64;
-    let mut n_events = 0usize;
-    let mut waits = Vec::new();
-    for seg in segments {
-        let mut events = Vec::new();
-        for i in 1..seg.len() {
-            let a = seg[i - 1].rr;
-            let b = seg[i].rr;
-            let up = a <= mean && b > mean;
-            let down = a > mean && b <= mean;
-            if up || down {
-                events.push(seg[i].t);
-            }
-        }
-        n_events += events.len();
-        for w in events.windows(2) {
-            let dt = w[1] - w[0];
-            if dt > 0.0 {
-                waits.push(dt);
-            }
-        }
-    }
-    (mean, n_events, waits)
+        / n_beats as f64
 }
 
-fn read_record(path: &Path) -> Result<(Vec<Vec<Beat>>, usize, f64), String> {
+pub fn crosses_threshold(a: f64, b: f64, threshold: f64, upward_only: bool) -> bool {
+    (a <= threshold && b > threshold) || (!upward_only && a > threshold && b <= threshold)
+}
+
+/// Mean-crossing waits. Segments are already split at dropouts.
+pub fn waiting_times(segments: &[Vec<Beat>]) -> (f64, usize, Vec<f64>) {
+    let mean = mean_rr(segments);
+    let (n_events, waits) = crossing_waits(segments, |a, b| crosses_threshold(a, b, mean, false));
+    (mean, n_events, waits.into_iter().flatten().collect())
+}
+
+/// Keep waits grouped by uninterrupted recording segment.
+pub fn crossing_waits(
+    segments: &[Vec<Beat>],
+    is_event: impl Fn(f64, f64) -> bool,
+) -> (usize, Vec<Vec<f64>>) {
+    let mut n_events = 0usize;
+    let mut waits = Vec::with_capacity(segments.len());
+    for seg in segments {
+        let events: Vec<_> = seg
+            .windows(2)
+            .filter(|pair| is_event(pair[0].rr, pair[1].rr))
+            .map(|pair| pair[1].t)
+            .collect();
+        n_events += events.len();
+        waits.push(
+            events
+                .windows(2)
+                .map(|w| w[1] - w[0])
+                .filter(|dt| *dt > 0.0)
+                .collect(),
+        );
+    }
+    (n_events, waits)
+}
+
+pub fn read_record(path: &Path) -> Result<(Vec<Vec<Beat>>, usize, f64), String> {
     let text = fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
     let mut segments: Vec<Vec<Beat>> = Vec::new();
     let mut cur: Vec<Beat> = Vec::new();
