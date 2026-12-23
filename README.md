@@ -6,6 +6,8 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+**Work in progress:** what this line of work is growing into is in the [Workshop](https://github.com/todd866/workshop).
+
 ### How much can one ordered clock carry?
 
 Tick 12 and tick 232,792,572 agree on every residue clock of period 1 through 20. Every finite set of such readings repeats arbitrarily late. The full prime-power return record recovers the tick exactly. A related family of prime signals has infinite linear dimension even though a single counter generates it. This gives a test for what concentration can establish about hidden dynamics.
