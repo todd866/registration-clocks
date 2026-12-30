@@ -6,6 +6,8 @@ Ian Todd · Independent research software · December 2026
 
 A mathematical and computational companion to [Poudel, Sailza & Grigolini, *Meditation-induced coherence and perennial aging* (2026)](https://doi.org/10.3389/fnetp.2026.1948000). This independent study follows the paper from renewal times through the choice of walk, the observable signal and the response after entrainment. It asks what an event does to the system that produced it.
 
+**New here?** Start with [Dimensional Unification](https://github.com/todd866/dimensional-unification). It explains the idea behind this work in plain words and lists the related repositories.
+
 **Work in progress:** what this line of work is growing into is in the [Workshop](https://github.com/todd866/workshop).
 
 ### How much can one ordered clock carry?
